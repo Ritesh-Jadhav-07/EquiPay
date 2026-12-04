@@ -1,7 +1,8 @@
+
 import jwt from "jsonwebtoken";
 import { ApiError } from "../utils/api-error.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
-import {User} from "../models/user.js";
+import { User } from "../models/user.js";
 
 export const verifyJWT = asyncHandler(async (req, _, next) => {
   const token =
@@ -10,12 +11,18 @@ export const verifyJWT = asyncHandler(async (req, _, next) => {
 
   if (!token) {
     throw new ApiError(
-      "You are not logged in! Please log in to get access.",
-      401
+      401,
+      "",
+      [],
+      "You are not logged in! Please log in to get access."
     );
   }
+
   try {
-    const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+    const decodedToken = jwt.verify(
+      token,
+      process.env.ACCESS_TOKEN_SECRET
+    );
 
     const candidate = await User.findById(decodedToken?._id).select(
       "-password -refreshToken"
@@ -23,40 +30,21 @@ export const verifyJWT = asyncHandler(async (req, _, next) => {
 
     if (!candidate) {
       throw new ApiError(
-        "The user belonging to this token does no longer exist.",
-        401
+        401,
+        "",
+        [],
+        "The user belonging to this token no longer exists."
       );
     }
 
     req.user = candidate;
     next();
+
   } catch (error) {
-    throw new ApiError(error?.message || "Invalid access Token", 401);
+    if (error instanceof ApiError) {
+      throw error;
+    }
+
+    throw new ApiError(401, "", [], "Invalid access token");
   }
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
