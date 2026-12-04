@@ -22,6 +22,10 @@ export default function Login() {
 try {
   const res = await API.post("/users/login", { email, password });
 
+  const token = res.data.data.user.refreshTokens;
+  localStorage.setItem("token", token);
+  console.log("Stored Token:", token);
+
   setMessage(res.data.message);
   navigate("/");
 } catch (err) {
