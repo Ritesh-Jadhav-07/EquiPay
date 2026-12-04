@@ -18,18 +18,16 @@ export default function Login() {
     setLoading(true);
     setMessage("");
 
-    try {
-      const res = await API.post("/users/login", { email, password });
+    
+try {
+  const res = await API.post("/users/login", { email, password });
 
-      const token = res.data.data.user.refreshTokens;
-      localStorage.setItem("token", token);
-      console.log("Stored Token:", token);
+  setMessage(res.data.message);
+  navigate("/");
+} catch (err) {
+  setMessage(err.response?.data?.message || "Login failed");
+}
 
-      setMessage(res.data.message);
-      navigate("/");
-    } catch (err) {
-      setMessage(err.response?.data?.message || "Login failed");
-    }
 
     setLoading(false);
   };
