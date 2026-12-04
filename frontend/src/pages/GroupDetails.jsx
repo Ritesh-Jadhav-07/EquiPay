@@ -32,7 +32,6 @@ import {
   FileText
 } from "lucide-react";
 import API from "../api/axios";
-import Navbar from "../components/Navbar";
 import Toast from "../components/Toast";
 import ConfirmationModal from "../components/ConfirmationModal";
 import EmptyState from "../components/EmptyState";
@@ -428,13 +427,6 @@ export default function GroupDetails() {
     setExpenseFormOpen(true);
   };
 
-  useEffect(() => {
-    if (searchParams.get("addExpense") === "true" && group) {
-      openAddExpenseModal();
-      setSearchParams({}, { replace: true });
-    }
-  }, [searchParams, group]);
-
   // Open Expense Modal (Edit workflow)
   const openEditExpenseModal = (expense) => {
     setExpenseIsEditing(true);
@@ -491,6 +483,13 @@ export default function GroupDetails() {
     setExpenseStep(1);
     setExpenseFormOpen(true);
   };
+
+  useEffect(() => {
+    if (searchParams.get("addExpense") === "true" && group) {
+      openAddExpenseModal();
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, group]);
 
   // Live totals calculations helpers
   const multiplePayersTotalSum = useMemo(() => {
@@ -880,7 +879,7 @@ export default function GroupDetails() {
     const data = CATEGORY_MAP[category] || CATEGORY_MAP.Other;
     const IconComp = data.icon;
     return (
-      <div className={`p-3 rounded-2xl border ${data.bg} flex-shrink-0 flex items-center justify-center`}>
+      <div className="h-10 w-10 shrink-0 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
         <IconComp className="w-5 h-5" />
       </div>
     );
@@ -915,7 +914,7 @@ export default function GroupDetails() {
 
     return (
       <div
-        className={`w-16 h-16 rounded-3xl bg-gradient-to-br ${gradientClasses} flex items-center justify-center font-black text-lg text-white shadow-lg shadow-slate-200/50 flex-shrink-0`}
+        className={`w-16 h-16 rounded-3xl bg-gradient-to-br ${gradientClasses} flex items-center justify-center font-black text-lg text-white shadow shadow-slate-250/20 flex-shrink-0`}
       >
         {initials}
       </div>
@@ -944,7 +943,7 @@ export default function GroupDetails() {
       : "U";
 
     return (
-      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center font-bold text-xs text-white border border-emerald-200 shadow-inner flex-shrink-0">
+      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 to-teal-650 flex items-center justify-center font-bold text-xs text-white border border-emerald-200/50 shadow flex-shrink-0">
         {initials}
       </div>
     );
@@ -952,14 +951,33 @@ export default function GroupDetails() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] flex flex-col">
-        <Navbar />
-        <div className="flex-1 flex justify-center items-center">
-          <div className="flex flex-col items-center gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
-            <p className="text-slate-500 text-xs font-semibold">Loading group details...</p>
+      <div className="bg-[#f8fafc]">
+        <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 animate-pulse">
+          <div className="h-4 w-28 rounded bg-slate-200" />
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 flex items-center gap-5">
+            <div className="w-16 h-16 rounded-2xl bg-slate-200 shrink-0" />
+            <div className="flex-1 space-y-2.5">
+              <div className="h-6 w-48 rounded bg-slate-200" />
+              <div className="h-4 w-72 rounded bg-slate-200/80" />
+              <div className="h-4 w-36 rounded bg-slate-100" />
+            </div>
           </div>
-        </div>
+          <div className="h-11 w-full max-w-lg rounded-xl bg-slate-200" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[0, 1].map((i) => (
+              <div key={i} className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4">
+                <div className="flex items-start gap-4">
+                  <div className="h-10 w-10 rounded-xl bg-slate-200 shrink-0" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-4 w-40 rounded bg-slate-200" />
+                    <div className="h-3 w-28 rounded bg-slate-200/80" />
+                  </div>
+                </div>
+                <div className="h-9 rounded-xl bg-slate-100" />
+              </div>
+            ))}
+          </div>
+        </main>
       </div>
     );
   }
@@ -969,41 +987,37 @@ export default function GroupDetails() {
   const creatorId = group.createdBy?._id || group.createdBy;
 
   return (
-    <div
-      style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}
-      className="min-h-screen bg-[#f8fafc] text-slate-800 relative pb-24"
-    >
-      <Navbar />
-
-      <main className="mx-auto max-w-6xl px-6 py-8">
+    <div className="bg-[#f8fafc] text-slate-900 relative pb-24">
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8">
         {/* BACK TO GROUPS BUTTON */}
         <button
+          type="button"
           onClick={() => navigate("/groups")}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-950 transition-colors mb-6"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-150 mb-5 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Groups
         </button>
 
         {/* HEADER BLOCK */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 md:p-8 shadow-xl shadow-slate-200/35 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="flex items-start md:items-center gap-5 min-w-0">
             {renderHeaderAvatar()}
             <div className="min-w-0">
-              <h1 className="text-2xl font-black tracking-tight text-slate-900 truncate">
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900 capitalize truncate leading-tight">
                 {group.name}
               </h1>
               {group.description && (
-                <p className="text-slate-500 text-sm mt-1 leading-relaxed line-clamp-2">
+                <p className="text-slate-600 text-xs mt-1.5 leading-relaxed line-clamp-2">
                   {group.description}
                 </p>
               )}
-              <div className="flex items-center gap-2 mt-3.5">
-                <span className="inline-flex items-center gap-1 text-xs font-bold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-lg border border-emerald-200/40">
-                  <Users className="w-3.5 h-3.5" />
+              <div className="flex items-center gap-2.5 mt-3">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-50 border border-slate-200/75 text-slate-600 px-2.5 py-0.5 rounded-lg">
+                  <Users className="w-3.5 h-3.5 text-slate-400" />
                   {group.members?.length || 0} Members
                 </span>
-                <span className="text-slate-400 text-xs font-medium">
+                <span className="text-slate-500 text-xs capitalize">
                   Created by {group.createdBy?.name || "unknown"}
                 </span>
               </div>
@@ -1013,56 +1027,57 @@ export default function GroupDetails() {
           {/* Group Level Action Button */}
           {isUserInGroup && !isCreator && (
             <button
+              type="button"
               onClick={handleLeaveGroupClick}
-              className="md:self-start flex-shrink-0 flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-100/70 text-rose-600 font-bold text-xs px-4 py-2.5 transition-all"
+              className="md:self-start shrink-0 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-rose-50 text-sm font-semibold text-rose-600 border border-rose-200/80 hover:bg-rose-100 disabled:opacity-50 transition-colors duration-150 cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <LogOut className="w-4 h-4" />
               Leave Group
             </button>
           )}
         </div>
 
         {/* NAVIGATION TABS */}
-        <div className="border-b border-slate-200 mb-8">
-          <div className="flex flex-wrap gap-2">
-            {TAB_CONFIGS.map((t) => {
-              const IconComp = t.icon;
-              const isSelected = activeTab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  onClick={() => setActiveTab(t.id)}
-                  className={`flex items-center gap-2 px-4.5 py-3 border-b-2 font-bold text-xs transition-all ${
-                    isSelected
-                      ? "border-emerald-600 text-emerald-700 font-extrabold"
-                      : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300"
-                  }`}
-                >
-                  <IconComp className={`w-4 h-4 ${isSelected ? "text-emerald-600" : "text-slate-400"}`} />
-                  {t.label}
-                </button>
-              );
-            })}
-          </div>
+        <div className="bg-slate-100 border border-slate-200/80 p-1 rounded-xl flex flex-wrap gap-1 mb-6 max-w-lg">
+          {TAB_CONFIGS.map((t) => {
+            const IconComp = t.icon;
+            const isSelected = activeTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActiveTab(t.id)}
+                className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg font-semibold text-xs transition-colors duration-150 cursor-pointer ${
+                  isSelected
+                    ? "bg-white text-emerald-700 shadow-sm"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
+                }`}
+              >
+                <IconComp className={`w-3.5 h-3.5 ${isSelected ? "text-emerald-600" : "text-slate-400"}`} />
+                {t.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* TAB WORKSPACE */}
         <div className="min-h-[300px]">
           {/* EXPENSES TAB */}
           {activeTab === "expenses" && (
-            <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="flex justify-between items-center">
+            <div className="space-y-5">
+              <div className="flex justify-between items-center pb-1">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">Group Expenses</h2>
-                  <p className="text-slate-400 text-[11px] font-semibold uppercase mt-0.5 tracking-wider">
-                    Logged Bills & Splits
+                  <p className="text-slate-500 text-xs mt-0.5">
+                    Logged Bills &amp; Splits
                   </p>
                 </div>
                 <button
+                  type="button"
                   onClick={openAddExpenseModal}
-                  className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-xs px-4 py-2.5 shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 active:scale-[0.98] transition-all"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 transition-colors duration-150 cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5" />
+                  <Plus className="w-4 h-4" />
                   Add Expense
                 </button>
               </div>
@@ -1094,27 +1109,27 @@ export default function GroupDetails() {
                     return (
                       <div
                         key={expense._id}
-                        className="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between shadow-sm hover:border-slate-300 hover:shadow-md transition-all duration-200"
+                        className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-slate-300 transition-colors duration-150 group"
                       >
                         <div className="flex items-start gap-4">
                           {renderCategoryIcon(expense.category)}
                           <div className="flex-1 min-w-0">
                             <div className="flex justify-between items-start gap-2">
-                              <h3 className="font-extrabold text-sm text-slate-800 truncate">{expense.title}</h3>
-                              <span className="font-black text-slate-900 font-mono text-sm">
-                                ₹{expense.totalAmount}
+                              <h3 className="font-semibold text-sm text-slate-900 capitalize truncate">{expense.title}</h3>
+                              <span className="font-bold text-slate-900 tabular-nums text-sm shrink-0">
+                                ₹{Number(expense.totalAmount || 0).toLocaleString("en-IN")}
                               </span>
                             </div>
                             
-                            <p className="text-[11px] text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-500 mt-0.5">
                               {expense.category} &bull; {formattedDate}
                             </p>
 
-                            <div className="flex flex-wrap gap-2 mt-3.5">
-                              <span className="inline-flex items-center text-[10px] font-bold bg-slate-100 border border-slate-200/50 text-slate-600 px-2 py-0.5 rounded-md">
+                            <div className="flex flex-wrap gap-2 mt-3">
+                              <span className="inline-flex items-center text-[11px] font-medium bg-slate-50 border border-slate-200/75 text-slate-600 px-2 py-0.5 rounded-md capitalize">
                                 Paid by: {paidByLabel}
                               </span>
-                              <span className="inline-flex items-center text-[10px] font-bold bg-emerald-50 border border-emerald-200/50 text-emerald-700 px-2 py-0.5 rounded-md uppercase tracking-wider">
+                              <span className="inline-flex items-center text-[11px] font-semibold bg-emerald-50 border border-emerald-200/80 text-emerald-700 px-2 py-0.5 rounded-md uppercase tracking-wider">
                                 {expense.splitType} SPLIT
                               </span>
                             </div>
@@ -1122,26 +1137,29 @@ export default function GroupDetails() {
                         </div>
 
                         {/* ACTIONS FOOTER */}
-                        <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-end gap-2.5">
+                        <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-end gap-2">
                           <button
+                            type="button"
                             onClick={() => setViewingExpense(expense)}
-                            className="px-3 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-650 font-bold text-[10px] transition-colors flex items-center gap-1"
+                            className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl bg-white text-xs font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors duration-150 cursor-pointer"
                           >
-                            <Eye className="w-3.5 h-3.5" />
+                            <Eye className="w-3.5 h-3.5 text-slate-400" />
                             View
                           </button>
                           <button
+                            type="button"
                             onClick={() => openEditExpenseModal(expense)}
-                            className="px-3 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-650 font-bold text-[10px] transition-colors flex items-center gap-1"
+                            className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl bg-white text-xs font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors duration-150 cursor-pointer"
                           >
-                            <Pencil className="w-3 h-3" />
+                            <Pencil className="w-3.5 h-3.5 text-slate-400" />
                             Edit
                           </button>
                           <button
+                            type="button"
                             onClick={() => handleDeleteExpenseClick(expense)}
-                            className="px-3 py-1.5 rounded-lg border border-rose-200 hover:border-rose-300 bg-rose-50/20 text-rose-600 hover:text-rose-700 font-bold text-[10px] transition-colors flex items-center gap-1"
+                            className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl bg-rose-50 text-xs font-semibold text-rose-600 border border-rose-200/80 hover:bg-rose-100 transition-colors duration-150 cursor-pointer"
                           >
-                            <Trash2 className="w-3 h-3" />
+                            <Trash2 className="w-3.5 h-3.5" />
                             Delete
                           </button>
                         </div>
@@ -1155,26 +1173,27 @@ export default function GroupDetails() {
 
           {/* MEMBERS TAB */}
           {activeTab === "members" && (
-            <div className="space-y-6">
-              <div className="flex justify-between items-center">
+            <div className="space-y-5">
+              <div className="flex justify-between items-center pb-1">
                 <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
                   Group Members
-                  <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-xs font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-semibold">
                     {group.members?.length || 0}
                   </span>
                 </h2>
                 {isAdmin && (
                   <button
+                    type="button"
                     onClick={openAddMembersModal}
-                    className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-xs px-3.5 py-2.5 shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 active:scale-[0.98] transition-all"
+                    className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 transition-colors duration-150 cursor-pointer"
                   >
-                    <UserPlus className="w-3.5 h-3.5" />
+                    <UserPlus className="w-4 h-4" />
                     Add Members
                   </button>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {group.members?.map((m) => {
                   const memberUser = m.user;
                   if (!memberUser) return null;
@@ -1186,22 +1205,22 @@ export default function GroupDetails() {
                   return (
                     <div
                       key={memberUser._id}
-                      className="rounded-2xl border border-slate-200 bg-white p-4.5 flex items-center justify-between gap-4 shadow-sm"
+                      className="rounded-xl border border-slate-200/75 bg-slate-50/60 hover:bg-slate-100/75 hover:border-slate-300/80 px-4 py-3 flex items-center justify-between gap-4 transition-colors duration-150"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
                         {renderMemberAvatar(memberUser)}
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <h4 className="font-extrabold text-sm text-slate-800 truncate">
-                              {memberUser.name} {isMemberSelf && <span className="text-slate-400 font-semibold">(You)</span>}
+                            <h4 className="font-semibold text-sm text-slate-900 capitalize truncate">
+                              {memberUser.name} {isMemberSelf && <span className="text-slate-500 font-normal">(You)</span>}
                             </h4>
                             {isMemberCreator && (
-                              <span className="flex-shrink-0 inline-block bg-indigo-50 border border-indigo-200 text-indigo-700 text-[9px] font-extrabold px-1.5 py-0.2 rounded-md uppercase">
+                              <span className="shrink-0 inline-block bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-semibold px-1.5 py-0.5 rounded-md uppercase">
                                 Creator
                               </span>
                             )}
                             {isMemberAdmin && (
-                              <span className="flex-shrink-0 inline-block bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] font-extrabold px-1.5 py-0.2 rounded-md uppercase">
+                              <span className="shrink-0 inline-block bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-semibold px-1.5 py-0.5 rounded-md uppercase">
                                 Admin
                               </span>
                             )}
@@ -1215,8 +1234,9 @@ export default function GroupDetails() {
                           <>
                             {!isMemberAdmin && (
                               <button
+                                type="button"
                                 onClick={() => handleMakeAdminClick(memberUser)}
-                                className="p-2 rounded-xl border border-slate-200 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 text-slate-400 transition-colors"
+                                className="p-2 rounded-xl border border-slate-200 bg-white hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 text-slate-500 transition-colors duration-150 cursor-pointer"
                                 title="Make Admin"
                               >
                                 <Shield className="w-4 h-4" />
@@ -1225,8 +1245,9 @@ export default function GroupDetails() {
 
                             {!isMemberCreator && (
                               <button
+                                type="button"
                                 onClick={() => handleRemoveMemberClick(memberUser)}
-                                className="p-2 rounded-xl border border-slate-200 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 transition-colors"
+                                className="p-2 rounded-xl border border-rose-200/80 bg-rose-50 hover:bg-rose-100 text-rose-600 transition-colors duration-150 cursor-pointer"
                                 title="Remove Member"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -1237,8 +1258,9 @@ export default function GroupDetails() {
                         
                         {isMemberSelf && !isMemberCreator && (
                           <button
+                            type="button"
                             onClick={handleLeaveGroupClick}
-                            className="flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50/30 px-3 py-1.5 hover:bg-rose-50 text-rose-600 font-bold text-xs transition-colors"
+                            className="inline-flex items-center gap-1 rounded-xl border border-rose-200/80 bg-rose-50 px-3 py-1.5 hover:bg-rose-100 text-rose-600 font-semibold text-xs transition-colors duration-150 cursor-pointer"
                             title="Leave Group"
                           >
                             <LogOut className="w-3.5 h-3.5" />
@@ -1255,10 +1277,10 @@ export default function GroupDetails() {
 
           {/* BALANCES TAB */}
           {activeTab === "balances" && (
-            <div className="space-y-6 animate-in fade-in duration-200">
-              <div>
+            <div className="space-y-6">
+              <div className="pb-1">
                 <h2 className="text-base font-bold text-slate-900">Outstanding Balances</h2>
-                <p className="text-slate-400 text-[11px] font-semibold uppercase mt-0.5 tracking-wider">
+                <p className="text-slate-500 text-xs mt-0.5">
                   Net Group Debts
                 </p>
               </div>
@@ -1268,69 +1290,69 @@ export default function GroupDetails() {
                 const myBal = cashFlowDetails.memberBalances[currentUser?._id] || 0;
                 if (myBal > 0.01) {
                   return (
-                    <div className="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/60 shadow-sm flex items-center justify-between gap-4">
+                    <div className="p-5 rounded-2xl border border-emerald-200/80 bg-emerald-50 flex items-center justify-between gap-4">
                       <div>
-                        <h3 className="text-sm font-black text-emerald-800">You are owed in total</h3>
-                        <p className="text-xs text-emerald-600/90 mt-1 font-semibold">Other members need to reimburse you.</p>
+                        <h3 className="text-sm font-bold text-emerald-800">You are owed in total</h3>
+                        <p className="text-xs text-emerald-700 mt-1">Other members need to reimburse you.</p>
                       </div>
-                      <span className="text-2xl font-black font-mono text-emerald-700">₹{myBal.toFixed(2)}</span>
+                      <span className="text-2xl font-bold tabular-nums text-emerald-700">₹{myBal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
                   );
                 } else if (myBal < -0.01) {
                   return (
-                    <div className="p-5 rounded-2xl border border-amber-200 bg-amber-50/60 shadow-sm flex items-center justify-between gap-4">
+                    <div className="p-5 rounded-2xl border border-amber-200/80 bg-amber-50 flex items-center justify-between gap-4">
                       <div>
-                        <h3 className="text-sm font-black text-amber-800">You owe in total</h3>
-                        <p className="text-xs text-amber-600/90 mt-1 font-semibold">Please settle up your outstanding dues.</p>
+                        <h3 className="text-sm font-bold text-amber-800">You owe in total</h3>
+                        <p className="text-xs text-amber-700 mt-1">Please settle up your outstanding dues.</p>
                       </div>
-                      <span className="text-2xl font-black font-mono text-amber-700">₹{Math.abs(myBal).toFixed(2)}</span>
+                      <span className="text-2xl font-bold tabular-nums text-amber-700">₹{Math.abs(myBal).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
                   );
                 } else {
                   return (
-                    <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-4 shadow-inner">
+                    <div className="p-5 rounded-2xl border border-slate-200/90 bg-slate-50/75 flex items-center justify-between gap-4">
                       <div>
-                        <h3 className="text-sm font-black text-slate-700">All Settled Up</h3>
-                        <p className="text-xs text-slate-400 mt-1 font-semibold">You do not owe anything and are not owed in this group.</p>
+                        <h3 className="text-sm font-bold text-slate-900">All Settled Up</h3>
+                        <p className="text-xs text-slate-600 mt-1">You do not owe anything and are not owed in this group.</p>
                       </div>
-                      <span className="text-2xl font-black font-mono text-slate-400">₹0.00</span>
+                      <span className="text-2xl font-bold tabular-nums text-slate-500">₹0.00</span>
                     </div>
                   );
                 }
               })()}
 
               {/* Members Net Balances Grid */}
-              <div className="space-y-3.5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Member Standings</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="space-y-3">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Member Standings</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {group.members.map((m) => {
                     const u = m.user || {};
                     const bal = cashFlowDetails.memberBalances[u._id] || 0;
                     return (
                       <div
                         key={u._id}
-                        className="p-4 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3 shadow-sm"
+                        className="px-4 py-3 rounded-xl border border-slate-200/75 bg-slate-50/60 flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           {u.profilePhoto ? (
-                            <img src={u.profilePhoto} alt={u.name} className="w-8 h-8 rounded-full object-cover" />
+                            <img src={u.profilePhoto} alt={u.name} className="w-8 h-8 rounded-lg object-cover" />
                           ) : (
-                            <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-[10px] text-slate-500">
+                            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">
                               {u.name?.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)}
                             </div>
                           )}
                           <div className="min-w-0">
-                            <span className="text-xs font-bold text-slate-700 truncate block">
+                            <span className="text-xs font-semibold text-slate-900 capitalize truncate block">
                               {u.name} {u._id === currentUser?._id && "(You)"}
                             </span>
                           </div>
                         </div>
                         {bal > 0.01 ? (
-                          <span className="text-xs font-black font-mono text-emerald-600">+₹{bal.toFixed(2)}</span>
+                          <span className="text-xs font-bold tabular-nums text-emerald-700">+₹{bal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         ) : bal < -0.01 ? (
-                          <span className="text-xs font-black font-mono text-rose-500">-₹{Math.abs(bal).toFixed(2)}</span>
+                          <span className="text-xs font-bold tabular-nums text-rose-600">-₹{Math.abs(bal).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         ) : (
-                          <span className="text-[10px] font-bold text-slate-400 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">Settled</span>
+                          <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/80">Settled</span>
                         )}
                       </div>
                     );
@@ -1339,10 +1361,10 @@ export default function GroupDetails() {
               </div>
 
               {/* Relationships list (e.g. Rahul owes Amit ₹150) */}
-              <div className="space-y-3 pt-3 border-t border-slate-100">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Debit Lines</h3>
+              <div className="space-y-3 pt-4 border-t border-slate-200/80">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Debit Lines</h3>
                 {cashFlowDetails.suggestions.length === 0 ? (
-                  <div className="p-6 text-center border border-dashed border-slate-200 bg-white rounded-2xl text-slate-400 text-xs font-semibold">
+                  <div className="p-6 text-center border border-dashed border-slate-200 bg-white rounded-2xl text-slate-500 text-xs font-medium">
                     No active debit relationships. Everything is settled!
                   </div>
                 ) : (
@@ -1360,17 +1382,17 @@ export default function GroupDetails() {
                       return (
                         <div
                           key={idx}
-                          className="p-4 rounded-2xl border border-slate-150 bg-white shadow-sm flex items-center justify-between gap-4"
+                          className="px-4 py-3 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between gap-4"
                         >
-                          <div className="flex items-center gap-3 text-xs font-bold text-slate-700">
-                            <TrendingDown className={`w-4.5 h-4.5 ${fromUser._id === currentUser?._id ? "text-rose-500" : "text-slate-400"}`} />
-                            <span>
+                          <div className="flex items-center gap-3 text-xs font-semibold text-slate-700">
+                            <TrendingDown className={`w-4 h-4 ${fromUser._id === currentUser?._id ? "text-rose-600" : "text-slate-400"}`} />
+                            <span className="capitalize">
                               {fromLabel} {owesLabel} <span className="text-emerald-700">{toLabel}</span>
                             </span>
                           </div>
                           <div className="flex items-center gap-3">
-                            <span className="font-extrabold text-sm font-mono text-slate-900">
-                              ₹{suggestion.amount.toFixed(2)}
+                            <span className="font-bold text-sm tabular-nums text-slate-900">
+                              ₹{suggestion.amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </span>
                           </div>
                         </div>
@@ -1384,12 +1406,12 @@ export default function GroupDetails() {
 
           {/* SETTLEMENTS TAB */}
           {activeTab === "settlements" && (
-            <div className="space-y-6 animate-in fade-in duration-200">
+            <div className="space-y-6">
               {/* SUGGESTED SETTLEMENTS */}
               <div className="space-y-3">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-400">Suggested Settlements</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Suggested Settlements</h3>
                 {cashFlowDetails.suggestions.length === 0 ? (
-                  <div className="p-6 text-center border border-dashed border-slate-200 bg-white rounded-2xl text-slate-400 text-xs font-semibold">
+                  <div className="p-6 text-center border border-dashed border-slate-200 bg-white rounded-2xl text-slate-500 text-xs font-medium">
                     No suggestions available. The group is fully balanced.
                   </div>
                 ) : (
@@ -1406,23 +1428,23 @@ export default function GroupDetails() {
                       return (
                         <div
                           key={idx}
-                          className="rounded-2xl border border-slate-250 bg-white p-4.5 flex flex-col justify-between shadow-sm"
+                          className="rounded-2xl border border-slate-200/90 bg-white p-5 flex flex-col justify-between shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
                         >
-                          <div className="flex items-center justify-between gap-3 mb-3">
+                          <div className="flex items-center justify-between gap-3 mb-4">
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <span className="text-xs font-bold text-slate-700 truncate">
+                              <span className="text-sm font-semibold text-slate-900 capitalize truncate">
                                 {payerName} &rarr; {payeeName}
                               </span>
                             </div>
-                            <span className="font-extrabold text-slate-900 font-mono text-sm">
-                              ₹{s.amount.toFixed(2)}
+                            <span className="font-bold text-slate-900 tabular-nums text-sm shrink-0">
+                              ₹{s.amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </span>
                           </div>
                           
                           <button
                             type="button"
                             onClick={() => handleOpenSettleModal(s)}
-                            className="w-full text-center py-2.5 rounded-xl border border-emerald-500 bg-emerald-50/50 hover:bg-emerald-50 hover:text-emerald-800 text-emerald-700 text-xs font-extrabold transition-all"
+                            className="inline-flex items-center justify-center w-full h-10 rounded-xl border border-emerald-200/80 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition-colors duration-150 cursor-pointer"
                           >
                             Record Settlement
                           </button>
@@ -1434,19 +1456,19 @@ export default function GroupDetails() {
               </div>
 
               {/* PENDING CONFIRMATIONS */}
-              <div className="space-y-3 pt-4 border-t border-slate-100">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-400">Pending Confirmations</h3>
+              <div className="space-y-3 pt-4 border-t border-slate-200/80">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Pending Confirmations</h3>
                 {(() => {
                   const pendingList = settlements.filter((s) => s.status === "PENDING");
                   if (pendingList.length === 0) {
                     return (
-                      <div className="p-6 text-center border border-dashed border-slate-200 bg-white rounded-2xl text-slate-400 text-xs font-semibold">
+                      <div className="p-6 text-center border border-dashed border-slate-200 bg-white rounded-2xl text-slate-500 text-xs font-medium">
                         No pending settlement requests.
                       </div>
                     );
                   }
                   return (
-                    <div className="space-y-3">
+                    <div className="space-y-2.5">
                       {pendingList.map((s) => {
                         const fromUser = s.from || {};
                         const toUser = s.to || {};
@@ -1456,40 +1478,42 @@ export default function GroupDetails() {
                         return (
                           <div
                             key={s._id}
-                            className="rounded-2xl border border-amber-200 bg-amber-50/10 p-4.5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-sm"
+                            className="rounded-xl border border-amber-200/80 bg-amber-50/40 px-4 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
                           >
-                            <div className="flex-1 min-w-0 space-y-2">
+                            <div className="flex-1 min-w-0 space-y-1">
                               <div className="flex items-center gap-2">
-                                <span className="inline-flex text-[9px] font-extrabold bg-amber-150 border border-amber-300 text-amber-800 px-2 py-0.5 rounded uppercase tracking-wider">
+                                <span className="inline-flex text-[11px] font-semibold bg-amber-50 border border-amber-200/80 text-amber-700 px-2 py-0.5 rounded-md">
                                   Pending confirmation
                                 </span>
                                 {s.note && (
-                                  <span className="text-[10px] text-slate-400 font-semibold italic truncate">
-                                    "{s.note}"
+                                  <span className="text-xs text-slate-500 italic truncate">
+                                    &ldquo;{s.note}&rdquo;
                                   </span>
                                 )}
                               </div>
-                              <p className="text-xs font-bold text-slate-750">
-                                {fromUser.name} paid {toUser.name} &bull; <span className="font-mono text-slate-900 text-sm font-extrabold">₹{s.amount}</span>
+                              <p className="text-sm font-semibold text-slate-900 capitalize">
+                                {fromUser.name} paid {toUser.name} &bull; <span className="tabular-nums font-bold">₹{Number(s.amount || 0).toLocaleString("en-IN")}</span>
                               </p>
-                              <p className="text-[10px] text-slate-400 font-semibold">
+                              <p className="text-xs text-slate-500">
                                 Logged on {new Date(s.createdAt).toLocaleString("en-IN")}
                               </p>
                             </div>
 
                             {/* DYNAMIC PERMISSION BUTTONS */}
-                            <div className="flex items-center gap-2 flex-shrink-0">
+                            <div className="flex items-center gap-2 shrink-0">
                               {isUserReceiver && (
                                 <>
                                   <button
+                                    type="button"
                                     onClick={() => handleAcceptSettlement(s._id)}
-                                    className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow shadow-emerald-600/10"
+                                    className="inline-flex items-center justify-center h-9 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors duration-150 cursor-pointer"
                                   >
                                     Accept
                                   </button>
                                   <button
+                                    type="button"
                                     onClick={() => handleRejectSettlement(s._id)}
-                                    className="px-3.5 py-2 rounded-xl border border-rose-250 hover:bg-rose-50 text-rose-600 font-bold text-xs transition-colors"
+                                    className="inline-flex items-center justify-center h-9 px-3.5 rounded-xl bg-rose-50 border border-rose-200/80 hover:bg-rose-100 text-rose-600 font-semibold text-xs transition-colors duration-150 cursor-pointer"
                                   >
                                     Reject
                                   </button>
@@ -1497,14 +1521,15 @@ export default function GroupDetails() {
                               )}
                               {isUserSender && (
                                 <button
+                                  type="button"
                                   onClick={() => handleCancelSettlement(s._id)}
-                                  className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-650 font-bold text-xs transition-colors"
+                                  className="inline-flex items-center justify-center h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-700 font-semibold text-xs transition-colors duration-150 cursor-pointer"
                                 >
                                   Cancel Request
                                 </button>
                               )}
                               {!isUserReceiver && !isUserSender && (
-                                <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-md">
+                                <span className="text-xs font-medium text-slate-600 bg-white border border-slate-200 px-2.5 py-1 rounded-lg capitalize">
                                   Awaiting approval from {toUser.name}
                                 </span>
                               )}
@@ -1518,56 +1543,56 @@ export default function GroupDetails() {
               </div>
 
               {/* SETTLEMENT HISTORY */}
-              <div className="space-y-3 pt-4 border-t border-slate-100">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 font-bold">Settlement Logs</h3>
+              <div className="space-y-3 pt-4 border-t border-slate-200/80">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Settlement Logs</h3>
                 {(() => {
                   const historyList = settlements.filter((s) => s.status !== "PENDING");
                   if (historyList.length === 0) {
                     return (
-                      <div className="p-6 text-center border border-dashed border-slate-200 bg-white rounded-2xl text-slate-400 text-xs font-semibold">
+                      <div className="p-6 text-center border border-dashed border-slate-200 bg-white rounded-2xl text-slate-500 text-xs font-medium">
                         No historical settlement transactions recorded.
                       </div>
                     );
                   }
                   return (
-                    <div className="space-y-3">
+                    <div className="space-y-2.5">
                       {historyList.map((s) => {
                         const fromUser = s.from || {};
                         const toUser = s.to || {};
                         
                         // Status styling config
                         const badgeConfigs = {
-                          COMPLETED: "bg-emerald-50 border-emerald-200 text-emerald-700",
-                          REJECTED: "bg-rose-50 border-rose-200 text-rose-700",
-                          CANCELLED: "bg-slate-100 border-slate-200 text-slate-500"
+                          COMPLETED: "bg-emerald-50 border-emerald-200/80 text-emerald-700",
+                          REJECTED: "bg-rose-50 border-rose-200/80 text-rose-600",
+                          CANCELLED: "bg-slate-100 border-slate-200 text-slate-600"
                         };
-                        const configClass = badgeConfigs[s.status] || "bg-slate-50 text-slate-500";
+                        const configClass = badgeConfigs[s.status] || "bg-slate-50 text-slate-600";
 
                         return (
                           <div
                             key={s._id}
-                            className="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm flex items-center justify-between gap-4"
+                            className="px-4 py-3 rounded-xl border border-slate-200/75 bg-slate-50/60 flex items-center justify-between gap-4"
                           >
                             <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                                <span className={`inline-block text-[9px] font-extrabold px-1.5 py-0.2 rounded uppercase ${configClass}`}>
+                              <div className="flex flex-wrap items-center gap-2 mb-1">
+                                <span className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded border uppercase ${configClass}`}>
                                   {s.status}
                                 </span>
                                 {s.note && (
-                                  <span className="text-[10px] text-slate-400 italic font-semibold truncate">
-                                    "{s.note}"
+                                  <span className="text-xs text-slate-500 italic truncate">
+                                    &ldquo;{s.note}&rdquo;
                                   </span>
                                 )}
                               </div>
-                              <p className="text-xs font-bold text-slate-700">
-                                {fromUser.name} settled with {toUser.name} &bull; <span className="font-mono text-slate-900 font-extrabold">₹{s.amount}</span>
+                              <p className="text-sm font-semibold text-slate-900 capitalize">
+                                {fromUser.name} settled with {toUser.name} &bull; <span className="tabular-nums font-bold">₹{Number(s.amount || 0).toLocaleString("en-IN")}</span>
                               </p>
-                              <p className="text-[9px] text-slate-400 mt-0.5 font-semibold">
+                              <p className="text-xs text-slate-500 mt-0.5">
                                 {new Date(s.confirmedAt || s.rejectedAt || s.cancelledAt || s.createdAt).toLocaleString("en-IN")}
                               </p>
                             </div>
-                            <div className="flex-shrink-0 text-slate-450 p-2 rounded-xl bg-slate-50 border border-slate-100">
-                              <Check className={`w-4 h-4 ${s.status === "COMPLETED" ? "text-emerald-500" : "text-slate-400"}`} />
+                            <div className="shrink-0 h-9 w-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center">
+                              <Check className={`w-4 h-4 ${s.status === "COMPLETED" ? "text-emerald-600" : "text-slate-400"}`} />
                             </div>
                           </div>
                         );
@@ -1584,39 +1609,40 @@ export default function GroupDetails() {
       {/* FLOATING ACTION BUTTON */}
       {activeTab === "expenses" && (
         <button
+          type="button"
           onClick={openAddExpenseModal}
-          className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-40 w-14 h-14 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-xl shadow-emerald-600/30 hover:scale-105 active:scale-95 transition-all duration-200 border border-emerald-400/20"
+          className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-40 w-13 h-13 p-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white flex items-center justify-center shadow-lg transition-colors duration-150 cursor-pointer"
           title="Add Expense"
         >
-          <Plus className="w-7 h-7" />
+          <Plus className="w-6 h-6" />
         </button>
       )}
 
       {/* VIEW EXPENSE MODAL */}
       {viewingExpense && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex justify-center items-center px-4 py-8 overflow-y-auto animate-in fade-in duration-200">
-          <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white shadow-2xl p-6 md:p-8 animate-in zoom-in-95 duration-200 my-auto">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex justify-center items-center px-4 py-8 overflow-y-auto">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white shadow-xl p-6 md:p-7 my-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
               <div>
-                <h2 className="text-lg font-black text-slate-900">Expense Details</h2>
-                <p className="text-slate-400 text-[10px] font-bold uppercase mt-0.5 tracking-wider">
+                <h2 className="text-base font-bold text-slate-900 leading-tight">Expense Details</h2>
+                <p className="text-slate-500 text-xs mt-0.5">
                   Category: {viewingExpense.category}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setViewingExpense(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors"
+                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors duration-150 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-6">
-              <div className="flex items-center gap-4.5 p-4 rounded-2xl bg-slate-50 border border-slate-150">
+            <div className="space-y-5">
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50/75 border border-slate-200/75">
                 {renderCategoryIcon(viewingExpense.category)}
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-base font-extrabold text-slate-800 truncate">{viewingExpense.title}</h3>
+                  <h3 className="text-sm font-semibold text-slate-900 capitalize truncate leading-snug">{viewingExpense.title}</h3>
                   <p className="text-xs text-slate-500 mt-0.5">
                     {new Date(viewingExpense.expenseDate || viewingExpense.createdAt).toLocaleDateString("en-IN", {
                       weekday: "long",
@@ -1626,26 +1652,26 @@ export default function GroupDetails() {
                     })}
                   </p>
                 </div>
-                <div className="text-right">
-                  <p className="text-lg font-black text-slate-900 font-mono">₹{viewingExpense.totalAmount}</p>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+                <div className="text-right shrink-0">
+                  <p className="text-base font-bold text-slate-900 tabular-nums">₹{Number(viewingExpense.totalAmount || 0).toLocaleString("en-IN")}</p>
+                  <p className="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider mt-0.5">
                     {viewingExpense.splitType} split
                   </p>
                 </div>
               </div>
 
               {(viewingExpense.description || viewingExpense.notes) && (
-                <div className="space-y-3.5">
+                <div className="space-y-3">
                   {viewingExpense.description && (
                     <div>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Description</h4>
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Description</h4>
                       <p className="text-sm text-slate-600 mt-1 leading-relaxed">{viewingExpense.description}</p>
                     </div>
                   )}
                   {viewingExpense.notes && (
                     <div>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Notes</h4>
-                      <p className="text-sm text-slate-650 bg-slate-50 border border-slate-100 rounded-xl p-3 mt-1 text-xs leading-relaxed italic">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Notes</h4>
+                      <p className="text-xs text-slate-600 bg-slate-50/75 border border-slate-200/75 rounded-xl p-3 mt-1 leading-relaxed italic">
                         {viewingExpense.notes}
                       </p>
                     </div>
@@ -1654,23 +1680,23 @@ export default function GroupDetails() {
               )}
 
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Paid By</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Paid By</h4>
                 <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
                   {viewingExpense.paidBy?.map((payer) => {
                     const u = payer.user || {};
                     return (
-                      <div key={u._id} className="flex items-center justify-between py-1 border-b border-slate-50">
+                      <div key={u._id} className="flex items-center justify-between py-1.5 border-b border-slate-100">
                         <div className="flex items-center gap-2.5">
                           {u.profilePhoto ? (
-                            <img src={u.profilePhoto} alt={u.name} className="w-7 h-7 rounded-full object-cover" />
+                            <img src={u.profilePhoto} alt={u.name} className="w-7 h-7 rounded-lg object-cover" />
                           ) : (
-                            <div className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center font-bold text-[9px] text-slate-500">
+                            <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-[10px]">
                               {u.name?.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)}
                             </div>
                           )}
-                          <span className="text-xs font-bold text-slate-700">{u.name}</span>
+                          <span className="text-xs font-semibold text-slate-900 capitalize">{u.name}</span>
                         </div>
-                        <span className="text-xs font-bold font-mono text-slate-800">₹{payer.amount}</span>
+                        <span className="text-xs font-semibold tabular-nums text-slate-900">₹{Number(payer.amount || 0).toLocaleString("en-IN")}</span>
                       </div>
                     );
                   })}
@@ -1678,26 +1704,26 @@ export default function GroupDetails() {
               </div>
 
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Split Breakdown</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Split Breakdown</h4>
                 <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
                   {viewingExpense.participants?.map((p) => {
                     const u = p.user || {};
                     return (
-                      <div key={u._id} className="flex items-center justify-between py-1 border-b border-slate-50">
+                      <div key={u._id} className="flex items-center justify-between py-1.5 border-b border-slate-100">
                         <div className="flex items-center gap-2.5">
                           {u.profilePhoto ? (
-                            <img src={u.profilePhoto} alt={u.name} className="w-7 h-7 rounded-full object-cover" />
+                            <img src={u.profilePhoto} alt={u.name} className="w-7 h-7 rounded-lg object-cover" />
                           ) : (
-                            <div className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center font-bold text-[9px] text-slate-500">
+                            <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-[10px]">
                               {u.name?.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)}
                             </div>
                           )}
-                          <span className="text-xs font-bold text-slate-750">{u.name}</span>
+                          <span className="text-xs font-semibold text-slate-900 capitalize">{u.name}</span>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs font-bold font-mono text-slate-800">₹{p.share}</span>
+                          <span className="text-xs font-semibold tabular-nums text-slate-900">₹{Number(p.share || 0).toLocaleString("en-IN")}</span>
                           {viewingExpense.splitType === "PERCENTAGE" && p.percentage > 0 && (
-                            <span className="text-[10px] text-slate-400 font-semibold block font-mono">
+                            <span className="text-[11px] text-slate-500 block tabular-nums">
                               ({p.percentage}%)
                             </span>
                           )}
@@ -1709,11 +1735,11 @@ export default function GroupDetails() {
               </div>
             </div>
 
-            <div className="mt-8 flex justify-end border-t border-slate-100 pt-4.5">
+            <div className="mt-6 flex justify-end border-t border-slate-100 pt-4">
               <button
                 type="button"
                 onClick={() => setViewingExpense(null)}
-                className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-colors"
+                className="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-white text-sm font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors duration-150 cursor-pointer"
               >
                 Close Details
               </button>
@@ -1724,19 +1750,19 @@ export default function GroupDetails() {
 
       {/* CREATE SETTLEMENT MODAL */}
       {createSettlementOpen && settlementFromUser && settlementToUser && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex justify-center items-center px-4 py-8 overflow-y-auto animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white shadow-2xl p-6 md:p-7 animate-in zoom-in-95 duration-200 my-auto">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex justify-center items-center px-4 py-8 overflow-y-auto">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200/90 bg-white shadow-xl p-6 md:p-7 my-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-5">
               <div>
-                <h2 className="text-lg font-black text-slate-900">Record a Settlement</h2>
-                <p className="text-slate-400 text-[10px] font-bold uppercase mt-0.5 tracking-wider">
-                  Outstanding: ₹{settlementMaxLimit.toFixed(2)}
+                <h2 className="text-base font-bold text-slate-900">Record a Settlement</h2>
+                <p className="text-slate-500 text-xs mt-0.5 tabular-nums">
+                  Outstanding: ₹{settlementMaxLimit.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setCreateSettlementOpen(false)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors"
+                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors duration-150 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1744,24 +1770,24 @@ export default function GroupDetails() {
 
             <form onSubmit={handleCreateSettlementSubmit} className="space-y-4">
               {/* Debt path visualization */}
-              <div className="p-3.5 rounded-2xl border border-slate-100 bg-slate-50 flex items-center justify-between gap-3 text-xs font-bold text-slate-700 shadow-inner">
-                <div className="flex items-center gap-2">
-                  <TrendingDown className="w-4 h-4 text-rose-500" />
+              <div className="px-4 py-3 rounded-xl border border-slate-200/75 bg-slate-50/75 flex items-center justify-between gap-3 text-xs font-semibold text-slate-900">
+                <div className="flex items-center gap-2 capitalize">
+                  <TrendingDown className="w-4 h-4 text-rose-600" />
                   <span>{settlementFromUser._id === currentUser?._id ? "You" : settlementFromUser.name}</span>
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                <div className="flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-emerald-500" />
+                <div className="flex items-center gap-2 capitalize">
+                  <TrendingUp className="w-4 h-4 text-emerald-600" />
                   <span>{settlementToUser._id === currentUser?._id ? "You" : settlementToUser.name}</span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                  Settled Amount (₹) <span className="text-rose-500">*</span>
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5">
+                  Settled Amount (₹) <span className="text-rose-600">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <span className="absolute left-4 font-mono font-bold text-slate-400 text-sm">₹</span>
+                  <span className="absolute left-3.5 font-semibold text-slate-400 text-sm">₹</span>
                   <input
                     type="number"
                     required
@@ -1770,16 +1796,16 @@ export default function GroupDetails() {
                     max={settlementMaxLimit}
                     value={settlementAmount}
                     onChange={(e) => setSettlementAmount(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white pl-8 pr-4 py-2.5 text-sm font-bold font-mono text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-8 pr-3.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150"
                   />
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1.5 font-semibold">
+                <p className="text-xs text-slate-500 mt-1.5">
                   Must be less than or equal to outstanding balance.
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5">
                   Note / Reference (Optional)
                 </label>
                 <input
@@ -1787,24 +1813,24 @@ export default function GroupDetails() {
                   placeholder="e.g. Paid via GPay, cash given"
                   value={settlementNote}
                   onChange={(e) => setSettlementNote(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-850 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150"
                 />
               </div>
 
-              <div className="mt-6 flex items-center justify-end gap-3 border-t border-slate-100 pt-4">
+              <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
                 <button
                   type="button"
                   onClick={() => setCreateSettlementOpen(false)}
-                  className="px-4.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition-all"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-white text-sm font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors duration-150 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={createSettlementLoading}
-                  className="px-4.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 active:scale-[0.98] transition-all flex items-center gap-1.5"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 transition-colors duration-150 cursor-pointer"
                 >
-                  {createSettlementLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  {createSettlementLoading && <Loader2 className="w-4 h-4 animate-spin" />}
                   Submit Settlement
                 </button>
               </div>
@@ -1820,7 +1846,7 @@ export default function GroupDetails() {
             
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4.5 flex-shrink-0">
               <div>
-                <h2 className="text-lg font-black text-slate-900">
+                <h2 className="text-lg font-black text-slate-900 font-bold">
                   {expenseIsEditing ? "Edit Expense" : "Add Expense"}
                 </h2>
                 <p className="text-slate-400 text-[10px] font-bold uppercase mt-0.5 tracking-wider">
@@ -1840,7 +1866,7 @@ export default function GroupDetails() {
               </button>
             </div>
 
-            <div className="w-full bg-slate-100 h-1.5 rounded-full mb-6 flex-shrink-0 overflow-hidden">
+            <div className="w-full bg-slate-100 h-1.5 rounded-full mb-6 flex-shrink-0 overflow-hidden shadow-inner">
               <div
                 className="bg-gradient-to-r from-emerald-500 to-teal-600 h-full transition-all duration-300"
                 style={{ width: `${(expenseStep / 5) * 100}%` }}
@@ -1851,7 +1877,7 @@ export default function GroupDetails() {
               {expenseStep === 1 && (
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                    <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">
                       Expense Title <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -1860,17 +1886,17 @@ export default function GroupDetails() {
                       placeholder="e.g. Pizza dinner, Uber ride, Airbnb share"
                       value={expenseTitle}
                       onChange={(e) => setExpenseTitle(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-800 placeholder-slate-405 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">
                         Total Amount <span className="text-rose-500">*</span>
                       </label>
                       <div className="relative flex items-center">
-                        <span className="absolute left-4 font-mono font-bold text-slate-400 text-sm">₹</span>
+                        <span className="absolute left-4 font-mono font-bold text-slate-400 text-xs">₹</span>
                         <input
                           type="number"
                           required
@@ -1879,19 +1905,19 @@ export default function GroupDetails() {
                           placeholder="0.00"
                           value={expenseAmount}
                           onChange={(e) => setExpenseAmount(e.target.value)}
-                          className="w-full rounded-xl border border-slate-200 bg-white pl-8 pr-4 py-3 text-sm font-bold font-mono text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
+                          className="w-full rounded-xl border border-slate-200 bg-white pl-8 pr-4 py-2.5 text-xs font-bold font-mono text-slate-850 placeholder-slate-405 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">
                         Category
                       </label>
                       <select
                         value={expenseCategory}
                         onChange={(e) => setExpenseCategory(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-700 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
+                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-700 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
                       >
                         {Object.keys(CATEGORY_MAP).map((cat) => (
                           <option key={cat} value={cat}>
@@ -1904,13 +1930,13 @@ export default function GroupDetails() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">
                         Currency
                       </label>
                       <select
                         value={expenseCurrency}
                         onChange={(e) => setExpenseCurrency(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-700 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
+                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-700 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
                       >
                         {CURRENCIES.map((cur) => (
                           <option key={cur} value={cur}>
@@ -1921,20 +1947,20 @@ export default function GroupDetails() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">
                         Expense Date
                       </label>
                       <input
                         type="date"
                         value={expenseDate}
                         onChange={(e) => setExpenseDate(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-750 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
+                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-750 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                    <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">
                       Description (Optional)
                     </label>
                     <input
@@ -1942,12 +1968,12 @@ export default function GroupDetails() {
                       placeholder="Add brief details..."
                       value={expenseDescription}
                       onChange={(e) => setExpenseDescription(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-805 placeholder-slate-405 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                    <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">
                       Notes (Optional)
                     </label>
                     <textarea
@@ -1955,7 +1981,7 @@ export default function GroupDetails() {
                       rows={2}
                       value={expenseNotes}
                       onChange={(e) => setExpenseNotes(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm resize-none"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-805 placeholder-slate-405 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm resize-none"
                     />
                   </div>
                 </div>
@@ -1974,8 +2000,8 @@ export default function GroupDetails() {
                       }}
                       className={`flex-1 py-2 text-xs font-bold rounded-xl border transition-all ${
                         payerType === "single"
-                          ? "bg-slate-900 border-slate-900 text-white shadow-sm"
-                          : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                          ? "bg-slate-905 border-slate-905 text-white shadow-sm"
+                          : "bg-white border-slate-200 text-slate-650 hover:bg-slate-50"
                       }`}
                     >
                       Single Payer
@@ -1993,8 +2019,8 @@ export default function GroupDetails() {
                       }}
                       className={`flex-1 py-2 text-xs font-bold rounded-xl border transition-all ${
                         payerType === "multiple"
-                          ? "bg-slate-900 border-slate-900 text-white shadow-sm"
-                          : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                          ? "bg-slate-905 border-slate-905 text-white shadow-sm"
+                          : "bg-white border-slate-200 text-slate-650 hover:bg-slate-50"
                       }`}
                     >
                       Multiple Payers
@@ -2014,8 +2040,8 @@ export default function GroupDetails() {
                               onClick={() => setSinglePayerId(userObj._id)}
                               className={`w-full p-3 rounded-2xl border flex items-center justify-between gap-3 text-left transition-all ${
                                 isSelected
-                                  ? "bg-emerald-50/60 border-emerald-200 text-emerald-800 shadow-sm"
-                                  : "bg-white border-slate-100 hover:bg-slate-50 text-slate-700"
+                                  ? "bg-emerald-50/60 border-emerald-250 text-emerald-800 shadow-sm"
+                                  : "bg-white border-slate-100 hover:bg-slate-50 text-slate-700 hover:border-slate-250"
                               }`}
                             >
                               <div className="flex items-center gap-3 min-w-0">
@@ -2039,10 +2065,10 @@ export default function GroupDetails() {
                                 className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all ${
                                   isSelected
                                     ? "bg-emerald-600 border-emerald-600 text-white shadow-inner"
-                                    : "bg-white border-slate-300"
+                                    : "bg-white border-slate-350"
                                 }`}
                               >
-                                {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
+                                {isSelected && <div className="w-2 h-2 rounded-full bg-white animate-in zoom-in" />}
                               </div>
                             </button>
                           );
@@ -2056,7 +2082,7 @@ export default function GroupDetails() {
                           return (
                             <div
                               key={userObj._id}
-                              className="p-3 rounded-2xl border border-slate-150 bg-white flex items-center justify-between gap-4"
+                              className="p-3 rounded-2xl border border-slate-200 bg-white flex items-center justify-between gap-4"
                             >
                               <div className="flex items-center gap-3 min-w-0">
                                 {userObj.profilePhoto ? (
@@ -2087,7 +2113,7 @@ export default function GroupDetails() {
                                       [userObj._id]: val
                                     }));
                                   }}
-                                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-6 pr-2.5 py-1.5 text-xs text-right font-bold font-mono text-slate-800 outline-none focus:border-emerald-500 focus:bg-white transition-all shadow-inner"
+                                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-6 pr-2.5 py-1.5 text-xs text-right font-bold font-mono text-slate-805 outline-none focus:border-emerald-500 focus:bg-white transition-all shadow-inner"
                                 />
                               </div>
                             </div>
@@ -2097,8 +2123,8 @@ export default function GroupDetails() {
                     )}
                   </div>
 
-                  <div className="p-3.5 rounded-2xl border flex items-center justify-between text-xs font-bold mt-2 shadow-sm bg-slate-50 border-slate-200">
-                    <span className="text-slate-500">Validation Status</span>
+                  <div className="p-3.5 rounded-2xl border flex items-center justify-between text-xs font-bold mt-2 shadow-inner bg-slate-50 border-slate-200">
+                    <span className="text-slate-500 font-bold">Validation Status</span>
                     {payerType === "single" ? (
                       <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" /> Checked Payer
@@ -2129,7 +2155,7 @@ export default function GroupDetails() {
               {expenseStep === 3 && (
                 <div className="space-y-4">
                   <div className="flex justify-between items-center mb-1">
-                    <p className="text-xs text-slate-500">Check who shares in this expense amount.</p>
+                    <p className="text-xs text-slate-505 font-medium">Check who shares in this expense amount.</p>
                     <button
                       type="button"
                       onClick={() => setParticipantIds(group.members.map((m) => m.user?._id).filter(Boolean))}
@@ -2159,8 +2185,8 @@ export default function GroupDetails() {
                           }}
                           className={`p-3 rounded-2xl border flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-emerald-50/60 border-emerald-200 text-emerald-800 shadow-sm"
-                              : "bg-white border-slate-100 hover:bg-slate-50 text-slate-700"
+                              ? "bg-emerald-50/60 border-emerald-250 text-emerald-800 shadow-sm"
+                              : "bg-white border-slate-100 hover:bg-slate-50 text-slate-700 hover:border-slate-250"
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
@@ -2181,7 +2207,7 @@ export default function GroupDetails() {
                                 {userObj._id === currentUser?._id && " (You)"}
                               </span>
                               {isMemberPayer && (
-                                <span className="inline-block mt-0.5 text-[9px] font-bold bg-amber-50 border border-amber-100 text-amber-700 px-1 rounded uppercase tracking-wider">
+                                <span className="inline-block mt-0.5 text-[9px] font-bold bg-amber-50 border border-amber-100 text-amber-750 px-1 rounded uppercase tracking-wider">
                                   Payer (Must participate)
                                 </span>
                               )}
@@ -2192,7 +2218,7 @@ export default function GroupDetails() {
                             className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all ${
                               isSelected
                                 ? "bg-emerald-600 border-emerald-600 text-white shadow-sm"
-                                : "bg-white border-slate-300"
+                                : "bg-white border-slate-350"
                             }`}
                           >
                             {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -2202,7 +2228,7 @@ export default function GroupDetails() {
                     })}
                   </div>
 
-                  <div className="p-3 rounded-2xl border flex items-center justify-between text-xs font-bold mt-2 shadow-sm bg-slate-50 border-slate-200">
+                  <div className="p-3 rounded-2xl border flex items-center justify-between text-xs font-bold mt-2 shadow-inner bg-slate-50 border-slate-200">
                     <span className="text-slate-500 font-bold">Total Participants</span>
                     <span className={`px-2 py-0.5 rounded-md border text-[10px] uppercase ${
                       participantIds.length >= 2
@@ -2233,7 +2259,7 @@ export default function GroupDetails() {
                             setExactAmounts({});
                             setPercentages({});
                           }}
-                          className={`p-3 rounded-2xl border flex flex-col items-center justify-center text-center transition-all ${
+                          className={`p-3 rounded-2xl border flex flex-col items-center justify-center text-center transition-all duration-200 active:scale-[0.98] ${
                             isSelected
                               ? "bg-emerald-50 border-emerald-300 text-emerald-800 shadow-md ring-2 ring-emerald-500/5 font-extrabold"
                               : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"
@@ -2254,19 +2280,19 @@ export default function GroupDetails() {
                           <p className="text-2xl font-black font-mono text-emerald-700 mt-1.5">
                             ₹{(Number(expenseAmount) / participantIds.length).toFixed(2)}
                           </p>
-                          <p className="text-[10px] text-slate-400 mt-1 font-semibold leading-relaxed">
+                          <p className="text-[10px] text-slate-405 mt-1 font-semibold leading-relaxed">
                             Splitting ₹{expenseAmount} evenly among {participantIds.length} members.
                           </p>
                         </div>
 
-                        <div className="space-y-2 mt-4">
+                        <div className="space-y-2 mt-4 animate-in fade-in">
                           <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Sharing Members</p>
                           {group.members
                             .filter((m) => participantIds.includes(m.user?._id))
                             .map((m) => {
                               const userObj = m.user || {};
                               return (
-                                <div key={userObj._id} className="flex items-center justify-between p-2 rounded-xl border border-slate-100 bg-white">
+                                <div key={userObj._id} className="flex items-center justify-between p-2.5 rounded-xl border border-slate-100 bg-white">
                                   <div className="flex items-center gap-2 min-w-0">
                                     {userObj.profilePhoto ? (
                                       <img src={userObj.profilePhoto} alt={userObj.name} className="w-6.5 h-6.5 rounded-full object-cover" />
@@ -2277,7 +2303,7 @@ export default function GroupDetails() {
                                     )}
                                     <span className="text-xs font-bold text-slate-700 truncate">{userObj.name}</span>
                                   </div>
-                                  <span className="text-xs font-bold font-mono text-slate-500">
+                                  <span className="text-xs font-bold font-mono text-slate-505">
                                     ₹{(Number(expenseAmount) / participantIds.length).toFixed(2)}
                                   </span>
                                 </div>
@@ -2295,7 +2321,7 @@ export default function GroupDetails() {
                             return (
                               <div
                                 key={userObj._id}
-                                className="p-3 rounded-2xl border border-slate-150 bg-white flex items-center justify-between gap-4"
+                                className="p-3 rounded-2xl border border-slate-200 bg-white flex items-center justify-between gap-4"
                               >
                                 <div className="flex items-center gap-3 min-w-0">
                                   {userObj.profilePhoto ? (
@@ -2314,7 +2340,7 @@ export default function GroupDetails() {
                                   </span>
                                 </div>
                                 <div className="relative flex items-center max-w-[120px]">
-                                  <span className="absolute left-3 font-mono text-[10px] font-bold text-slate-450">₹</span>
+                                  <span className="absolute left-3 font-mono text-[10px] font-bold text-slate-455">₹</span>
                                   <input
                                     type="number"
                                     placeholder="0.00"
@@ -2326,7 +2352,7 @@ export default function GroupDetails() {
                                         [userObj._id]: val
                                       }));
                                     }}
-                                    className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-6 pr-2.5 py-1.5 text-xs text-right font-bold font-mono text-slate-800 outline-none focus:border-emerald-500 focus:bg-white transition-all shadow-inner"
+                                    className="w-full rounded-xl border border-slate-200 bg-slate-55 pl-6 pr-2.5 py-1.5 text-xs text-right font-bold font-mono text-slate-805 outline-none focus:border-emerald-500 focus:bg-white transition-all shadow-inner"
                                   />
                                 </div>
                               </div>
@@ -2347,7 +2373,7 @@ export default function GroupDetails() {
                             return (
                               <div
                                 key={userObj._id}
-                                className="p-3 rounded-2xl border border-slate-155 bg-white flex items-center justify-between gap-4"
+                                className="p-3 rounded-2xl border border-slate-200 bg-white flex items-center justify-between gap-4"
                               >
                                 <div className="flex items-center gap-3 min-w-0">
                                   {userObj.profilePhoto ? (
@@ -2365,7 +2391,7 @@ export default function GroupDetails() {
                                     <span className="text-xs font-bold truncate text-slate-705 block">
                                       {userObj.name}
                                     </span>
-                                    <span className="text-[10px] text-slate-400 font-mono font-semibold block">
+                                    <span className="text-[10px] text-slate-400 font-mono font-semibold block mt-0.5">
                                       Share: ₹{calculatedShare}
                                     </span>
                                   </div>
@@ -2382,7 +2408,7 @@ export default function GroupDetails() {
                                         [userObj._id]: val
                                       }));
                                     }}
-                                    className="w-full rounded-xl border border-slate-200 bg-slate-50 pr-7 pl-3 py-1.5 text-xs text-right font-bold font-mono text-slate-800 outline-none focus:border-emerald-500 focus:bg-white transition-all shadow-inner"
+                                    className="w-full rounded-xl border border-slate-200 bg-slate-55 pr-7 pl-3 py-1.5 text-xs text-right font-bold font-mono text-slate-805 outline-none focus:border-emerald-500 focus:bg-white transition-all shadow-inner"
                                   />
                                   <span className="absolute right-3.5 font-bold text-slate-400 text-xs font-mono">%</span>
                                 </div>
@@ -2394,8 +2420,8 @@ export default function GroupDetails() {
                   </div>
 
                   {splitType !== "EQUAL" && (
-                    <div className="p-3.5 rounded-2xl border flex items-center justify-between text-xs font-bold mt-2 bg-slate-50 border-slate-200 shadow-sm animate-in zoom-in-95">
-                      <span className="text-slate-500">Splitting Calculator</span>
+                    <div className="p-3.5 rounded-2xl border flex items-center justify-between text-xs font-bold mt-2 bg-slate-50 border-slate-200 shadow-inner animate-in zoom-in-95">
+                      <span className="text-slate-500 font-bold">Splitting Calculator</span>
                       {splitType === "EXACT" ? (
                         (() => {
                           const amtNum = Number(expenseAmount);
@@ -2445,7 +2471,7 @@ export default function GroupDetails() {
                       <span className="text-xs font-bold text-slate-400">{expenseCategory} Category</span>
                     </div>
                     <div className="flex justify-between items-start gap-4">
-                      <h3 className="font-extrabold text-base text-slate-800 leading-tight">{expenseTitle}</h3>
+                      <h3 className="font-extrabold text-base text-slate-800 leading-snug">{expenseTitle}</h3>
                       <div className="text-right flex-shrink-0">
                         <span className="text-lg font-black text-slate-900 font-mono">₹{expenseAmount}</span>
                         <span className="text-[10px] text-slate-400 font-semibold block uppercase tracking-wider mt-0.5">
@@ -2454,22 +2480,22 @@ export default function GroupDetails() {
                       </div>
                     </div>
                     {expenseDescription && (
-                      <p className="text-xs text-slate-500 leading-relaxed border-t border-slate-105 pt-2.5">
+                      <p className="text-xs text-slate-550 leading-relaxed border-t border-slate-105 pt-2.5 font-medium">
                         {expenseDescription}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-450 mb-2">Paid By Breakdown</h4>
-                    <div className="border border-slate-100 rounded-2xl p-3 bg-white space-y-2 shadow-sm max-h-36 overflow-y-auto">
+                    <h4 className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">Paid By Breakdown</h4>
+                    <div className="border border-slate-150 rounded-2xl p-3 bg-white space-y-2 shadow-inner max-h-36 overflow-y-auto">
                       {payerType === "single" ? (
                         (() => {
                           const payerObj = group.members.find((m) => (m.user?._id || m.user)?.toString() === singlePayerId.toString())?.user || {};
                           return (
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="font-semibold text-slate-700">{payerObj.name || "Someone"}</span>
-                              <span className="font-bold font-mono text-slate-800">₹{expenseAmount}</span>
+                            <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                              <span>{payerObj.name || "Someone"}</span>
+                              <span className="font-mono text-slate-800 font-extrabold">₹{expenseAmount}</span>
                             </div>
                           );
                         })()
@@ -2479,9 +2505,9 @@ export default function GroupDetails() {
                           .map(([uid, amt]) => {
                             const nameObj = group.members.find((m) => (m.user?._id || m.user)?.toString() === uid.toString())?.user?.name || "Someone";
                             return (
-                              <div key={uid} className="flex items-center justify-between text-xs py-0.5">
-                                <span className="font-semibold text-slate-700">{nameObj}</span>
-                                <span className="font-bold font-mono text-slate-800">₹{Number(amt).toFixed(2)}</span>
+                              <div key={uid} className="flex items-center justify-between text-xs font-bold text-slate-750 py-0.5">
+                                <span>{nameObj}</span>
+                                <span className="font-mono text-slate-800 font-extrabold">₹{Number(amt).toFixed(2)}</span>
                               </div>
                             );
                           })
@@ -2490,8 +2516,8 @@ export default function GroupDetails() {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-450 mb-2">Split Shares Breakdown</h4>
-                    <div className="border border-slate-100 rounded-2xl p-3 bg-white space-y-2 shadow-sm max-h-48 overflow-y-auto custom-scrollbar">
+                    <h4 className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">Split Shares Breakdown</h4>
+                    <div className="border border-slate-155 rounded-2xl p-3 bg-white space-y-2 shadow-inner max-h-48 overflow-y-auto custom-scrollbar">
                       {group.members
                         .filter((m) => participantIds.includes(m.user?._id))
                         .map((m, index) => {
@@ -2514,8 +2540,8 @@ export default function GroupDetails() {
                           }
 
                           return (
-                            <div key={userObj._id} className="flex items-center justify-between text-xs py-0.5">
-                              <span className="font-semibold text-slate-700">
+                            <div key={userObj._id} className="flex items-center justify-between text-xs py-0.5 text-slate-700 font-bold">
+                              <span>
                                 {userObj.name}
                                 {splitType === "PERCENTAGE" && (
                                   <span className="text-[10px] text-slate-400 font-mono ml-1 font-normal">
@@ -2523,7 +2549,7 @@ export default function GroupDetails() {
                                   </span>
                                 )}
                               </span>
-                              <span className="font-bold font-mono text-slate-800">₹{userShare.toFixed(2)}</span>
+                              <span className="font-mono text-slate-800 font-extrabold">₹{userShare.toFixed(2)}</span>
                             </div>
                           );
                         })}
@@ -2533,12 +2559,12 @@ export default function GroupDetails() {
               )}
             </div>
 
-            <div className="mt-6 flex items-center justify-end gap-3 border-t border-slate-100 pt-4 flex-shrink-0">
+            <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4 shrink-0">
               {expenseStep > 1 && (
                 <button
                   type="button"
                   onClick={() => setExpenseStep((prev) => prev - 1)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-650 transition-all"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-white text-sm font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors duration-150 cursor-pointer"
                 >
                   Back
                 </button>
@@ -2547,7 +2573,7 @@ export default function GroupDetails() {
               <button
                 type="button"
                 onClick={() => setExpenseFormOpen(false)}
-                className="mr-auto px-4 py-2.5 rounded-xl text-slate-400 hover:text-slate-600 text-xs font-bold hover:bg-slate-50 transition-all"
+                className="mr-auto inline-flex items-center justify-center h-10 px-4 rounded-xl text-slate-500 hover:text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors duration-150 cursor-pointer"
               >
                 Cancel
               </button>
@@ -2556,7 +2582,7 @@ export default function GroupDetails() {
                 <button
                   type="button"
                   onClick={handleNextStep}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 transition-colors duration-150 cursor-pointer"
                 >
                   Next
                 </button>
@@ -2565,9 +2591,9 @@ export default function GroupDetails() {
                   type="button"
                   disabled={formSubmitLoading}
                   onClick={handleExpenseFormSubmit}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 active:scale-[0.98] transition-all flex items-center gap-1.5"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 transition-colors duration-150 cursor-pointer"
                 >
-                  {formSubmitLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  {formSubmitLoading && <Loader2 className="w-4 h-4 animate-spin" />}
                   {expenseIsEditing ? "Save Changes" : "Create Expense"}
                 </button>
               )}
@@ -2578,25 +2604,25 @@ export default function GroupDetails() {
 
       {/* ADD MEMBER MODAL (GOOGLE PAY STYLE) */}
       {addModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex justify-center items-center px-4 py-8 overflow-y-auto animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white shadow-2xl p-6 animate-in zoom-in-95 duration-200 my-auto flex flex-col max-h-[90vh]">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex justify-center items-center px-4 py-8 overflow-y-auto">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200/90 bg-white shadow-xl p-6 my-auto flex flex-col max-h-[90vh]">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4 shrink-0">
               <div>
-                <h2 className="text-lg font-extrabold text-slate-900">Add Members</h2>
-                <p className="text-slate-400 text-[11px] font-semibold mt-0.5 uppercase tracking-wider">
+                <h2 className="text-base font-bold text-slate-900">Add Members</h2>
+                <p className="text-slate-500 text-xs mt-0.5">
                   {selectedFriendIds.length} Friends Selected
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setAddModalOpen(false)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors"
+                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors duration-150 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative mb-4 flex items-center">
+            <div className="relative mb-4 flex items-center shrink-0">
               <div className="absolute left-3.5 text-slate-400 pointer-events-none">
                 <Search className="w-4 h-4" />
               </div>
@@ -2605,13 +2631,13 @@ export default function GroupDetails() {
                 placeholder="Search friends by name or email..."
                 value={friendSearchQuery}
                 onChange={(e) => setFriendSearchQuery(e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-10 pr-9 py-2.5 text-xs text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-inner"
+                className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150"
               />
               {friendSearchQuery && (
                 <button
                   type="button"
                   onClick={() => setFriendSearchQuery("")}
-                  className="absolute right-3.5 p-1 rounded-md hover:bg-slate-200 text-slate-400 transition-colors"
+                  className="absolute right-2.5 p-1 rounded-lg hover:bg-slate-100 text-slate-400 transition-colors duration-150 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -2619,7 +2645,7 @@ export default function GroupDetails() {
             </div>
 
             {selectedFriendIds.length > 0 && (
-              <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-3 border-b border-slate-100/60 custom-scrollbar flex-shrink-0">
+              <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-3 border-b border-slate-100 shrink-0">
                 {friends
                   .filter((f) => selectedFriendIds.includes(f._id))
                   .map((friend) => {
@@ -2628,7 +2654,7 @@ export default function GroupDetails() {
                       <div
                         key={friend._id}
                         onClick={() => handleFriendSelectionToggle(friend._id)}
-                        className="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-bold cursor-pointer hover:bg-emerald-100 transition-all flex-shrink-0 animate-in zoom-in-75"
+                        className="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs px-2.5 py-1 rounded-full font-semibold capitalize cursor-pointer hover:bg-emerald-100 transition-colors duration-150 shrink-0"
                       >
                         <span>{label}</span>
                         <X className="w-3 h-3 text-emerald-600" />
@@ -2638,14 +2664,14 @@ export default function GroupDetails() {
               </div>
             )}
 
-            <div className="flex-1 overflow-y-auto min-h-[150px] pr-1 space-y-1.5 custom-scrollbar">
+            <div className="flex-1 overflow-y-auto min-h-[150px] pr-1 space-y-1.5">
               {friendsLoading ? (
-                <div className="flex flex-col items-center justify-center py-10 gap-2 text-slate-400 text-xs font-semibold">
+                <div className="flex flex-col items-center justify-center py-10 gap-2 text-slate-500 text-xs font-medium">
                   <Loader2 className="w-5 h-5 animate-spin text-emerald-600" />
                   Loading friends list...
                 </div>
               ) : addableFriends.length === 0 ? (
-                <div className="text-center py-10 text-slate-400 text-xs font-medium">
+                <div className="text-center py-10 text-slate-500 text-xs font-medium">
                   {friendSearchQuery
                     ? "No matching friends available to add."
                     : "All friends are already members of this group."}
@@ -2658,10 +2684,10 @@ export default function GroupDetails() {
                       <div
                         key={friend._id}
                         onClick={() => handleFriendSelectionToggle(friend._id)}
-                        className={`w-full p-2.5 rounded-2xl border flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${
+                        className={`w-full px-3.5 py-2.5 rounded-xl border flex items-center justify-between gap-3 text-left transition-colors duration-150 cursor-pointer ${
                           isSelected
-                            ? "bg-emerald-50/60 border-emerald-200 text-emerald-800 shadow-sm"
-                            : "bg-white border-slate-105 hover:bg-slate-55 text-slate-700"
+                            ? "bg-emerald-50 border-emerald-200/80 text-emerald-800"
+                            : "bg-white border-slate-200/75 hover:bg-slate-50 text-slate-700"
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
@@ -2670,29 +2696,29 @@ export default function GroupDetails() {
                               <img
                                 src={friend.profilePhoto}
                                 alt={friend.name}
-                                className="w-9 h-9 rounded-full object-cover border border-slate-200 bg-white"
+                                className="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-white"
                               />
                             ) : (
-                              <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center font-bold text-xs text-slate-500 border border-slate-200 shadow-inner">
+                              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs border border-emerald-200/80">
                                 {friend.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)}
                               </div>
                             )}
                             {isSelected && (
-                              <div className="absolute -bottom-1 -right-1 w-4.5 h-4.5 rounded-full bg-emerald-600 border border-white flex items-center justify-center text-white shadow animate-in zoom-in-90 duration-200">
+                              <div className="absolute -bottom-1 -right-1 w-4.5 h-4.5 rounded-full bg-emerald-600 border border-white flex items-center justify-center text-white">
                                 <Check className="w-2.5 h-2.5" />
                               </div>
                             )}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold truncate">{friend.name}</p>
-                            <p className="text-[10px] text-slate-400 truncate">{friend.email}</p>
+                            <p className="text-xs font-semibold capitalize truncate">{friend.name}</p>
+                            <p className="text-[11px] text-slate-500 truncate">{friend.email}</p>
                           </div>
                         </div>
                         
                         <div
-                          className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all ${
+                          className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors duration-150 ${
                             isSelected
-                              ? "bg-emerald-600 border-emerald-600 text-white shadow-sm shadow-emerald-600/10"
+                              ? "bg-emerald-600 border-emerald-600 text-white"
                               : "bg-white border-slate-300 hover:border-slate-400"
                           }`}
                         >
@@ -2705,12 +2731,12 @@ export default function GroupDetails() {
               )}
             </div>
 
-            <div className="mt-5 flex items-center justify-end gap-3 border-t border-slate-100 pt-4 flex-shrink-0">
+            <div className="mt-5 flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4 shrink-0">
               <button
                 type="button"
                 disabled={addMembersLoading}
                 onClick={() => setAddModalOpen(false)}
-                className="px-4.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition-all"
+                className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-white text-sm font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-50 transition-colors duration-150 cursor-pointer"
               >
                 Cancel
               </button>
@@ -2718,9 +2744,9 @@ export default function GroupDetails() {
                 type="button"
                 disabled={addMembersLoading || selectedFriendIds.length === 0}
                 onClick={handleAddMembersSubmit}
-                className="px-4.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 active:scale-[0.98] transition-all flex items-center gap-1.5"
+                className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 transition-colors duration-150 cursor-pointer"
               >
-                {addMembersLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                {addMembersLoading && <Loader2 className="w-4 h-4 animate-spin" />}
                 Add Members {selectedFriendIds.length > 0 && `(${selectedFriendIds.length})`}
               </button>
             </div>

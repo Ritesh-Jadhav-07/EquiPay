@@ -17,43 +17,44 @@ export default function SearchBar({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full relative group">
-      <div className="relative flex items-center">
-        <div className="absolute left-4 text-slate-400 pointer-events-none group-focus-within:text-emerald-600 transition-colors">
-          <Search className="w-5 h-5" />
-        </div>
+    <form onSubmit={handleSubmit} className="w-full">
+      <div className="flex items-center gap-2.5">
+        <div className="relative flex-1 group">
+          <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none group-focus-within:text-emerald-600 transition-colors duration-150">
+            <Search className="w-4 h-4" />
+          </div>
 
-        <input
-          type="email"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
-          className="w-full rounded-2xl border border-slate-200 bg-white pl-12 pr-28 py-3.5 text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
-        />
+          <input
+            type="email"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={placeholder}
+            className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150"
+          />
 
-        <div className="absolute right-2 flex items-center gap-2">
           {value && (
             <button
               type="button"
               onClick={onClear}
-              className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors duration-150 cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             </button>
           )}
-
-          <button
-            type="submit"
-            disabled={loading || !value.trim()}
-            className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-semibold text-xs transition-all flex items-center gap-1.5 h-9"
-          >
-            {loading ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              "Search"
-            )}
-          </button>
         </div>
+
+        <button
+          type="submit"
+          disabled={loading || !value.trim()}
+          className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-white text-sm font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-50 transition-colors duration-150 cursor-pointer shrink-0"
+        >
+          {loading ? (
+            <Loader2 className="w-4 h-4 animate-spin text-emerald-600" />
+          ) : (
+            "Search"
+          )}
+        </button>
       </div>
     </form>
   );

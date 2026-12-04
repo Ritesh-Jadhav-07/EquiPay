@@ -39,33 +39,34 @@ export default function PendingRequestCard({ request, onAccept, onReject }) {
     : "R";
 
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-100 bg-slate-50/40 hover:bg-slate-50/80 p-4 transition-all group shadow-sm">
+    <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/75 bg-slate-50/60 hover:bg-slate-100/75 hover:border-slate-300/80 px-4 py-3 transition-colors duration-150">
       <div className="flex items-center gap-3.5 min-w-0">
         {profilePhoto ? (
           <img
             src={profilePhoto}
             alt={name}
-            className="w-10 h-10 rounded-full border border-slate-200 object-cover bg-slate-50"
+            className="h-10 w-10 rounded-xl border border-slate-200 object-cover bg-white shrink-0"
           />
         ) : (
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-400 to-purple-600 flex items-center justify-center font-bold text-xs text-white border border-indigo-200 shadow-inner">
+          <div className="h-10 w-10 shrink-0 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 flex items-center justify-center font-bold text-xs">
             {initials}
           </div>
         )}
 
         <div className="min-w-0">
-          <h4 className="font-bold text-sm text-slate-800 truncate group-hover:text-slate-900 transition-colors">
+          <h4 className="font-semibold text-sm text-slate-900 capitalize truncate">
             {name}
           </h4>
-          <p className="text-[11px] text-slate-500 truncate mt-0.5">{email}</p>
+          <p className="text-xs text-slate-500 truncate mt-0.5">{email}</p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 flex-shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         <button
+          type="button"
           disabled={actionLoading !== null}
           onClick={handleAccept}
-          className="p-1.8 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-600 hover:text-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed border border-emerald-200 shadow-sm transition-all flex items-center justify-center"
+          className="h-9 w-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed border border-emerald-200/80 transition-colors duration-150 flex items-center justify-center cursor-pointer"
           title="Accept Friend Request"
         >
           {actionLoading === "accept" ? (
@@ -76,9 +77,10 @@ export default function PendingRequestCard({ request, onAccept, onReject }) {
         </button>
 
         <button
+          type="button"
           disabled={actionLoading !== null}
           onClick={handleReject}
-          className="p-1.8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 hover:text-rose-700 disabled:opacity-50 disabled:cursor-not-allowed border border-rose-200 shadow-sm transition-all flex items-center justify-center"
+          className="h-9 w-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 disabled:opacity-50 disabled:cursor-not-allowed border border-rose-200/80 transition-colors duration-150 flex items-center justify-center cursor-pointer"
           title="Reject Friend Request"
         >
           {actionLoading === "reject" ? (

@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Users, UserCheck, UserPlus, Inbox, Search, Mail, Loader2 } from "lucide-react";
+import { Users, UserCheck, UserPlus, Inbox, Search, Mail, Loader2, X } from "lucide-react";
 import API from "../api/axios";
 
 // Import reusable components
-import Navbar from "../components/Navbar";
 import SearchBar from "../components/SearchBar";
 import FriendCard from "../components/FriendCard";
 import PendingRequestCard from "../components/PendingRequestCard";
@@ -105,7 +104,7 @@ export default function Friends() {
 
   const handleClearSearch = () => {
     setSearchQuery("");
-    searchResults(null);
+    setSearchResults(null);
     setSearchInitiated(false);
   };
 
@@ -148,7 +147,6 @@ export default function Friends() {
     } catch (err) {
       const errMsg = err.response?.data?.message || "Failed to accept request";
       addToast(errMsg, "error");
-      throw err;
     }
   };
 
@@ -226,33 +224,26 @@ export default function Friends() {
   }, [searchResults, friends, requests, sentRequestIds]);
 
   return (
-    <div
-      style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}
-      className="min-h-screen bg-[#f8fafc] text-slate-800 selection:bg-emerald-500/20 selection:text-emerald-700 overflow-x-hidden relative"
-    >
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none opacity-40 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-200 via-sky-100 to-transparent blur-[100px] z-0" />
-
-      <Navbar />
-
-      <main className="relative mx-auto max-w-6xl px-6 py-10 z-10">
+    <div className="bg-[#f8fafc] text-slate-900">
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8">
         {/* PAGE HEADER */}
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Connect & split together
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 mb-2.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+            Connect &amp; Split Together
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
             Friends
           </h1>
-          <p className="text-slate-500 mt-2 max-w-xl leading-relaxed">
+          <p className="text-slate-600 text-sm mt-1.5 leading-relaxed max-w-xl">
             Search for people by email, manage pending requests, and keep track of your shared contacts.
           </p>
         </div>
 
         {/* SECTION 1: SEARCH FRIENDS */}
-        <section className="mb-10 p-6 rounded-2xl border border-slate-200/80 bg-white shadow-xl shadow-slate-200/30 relative overflow-hidden">
-          <h2 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <Search className="w-4.5 h-4.5 text-slate-400" />
+        <section className="mb-6 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center gap-2">
+            <Search className="w-4 h-4 text-emerald-600" />
             Find Friends
           </h2>
           <div className="max-w-xl">
@@ -267,27 +258,27 @@ export default function Friends() {
 
           {/* Search Result Card */}
           {searchResults && (
-            <div className="mt-5 border-t border-slate-100 pt-5 animate-in fade-in slide-in-from-top-2 duration-200">
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
+            <div className="mt-5 border-t border-slate-100 pt-5">
+              <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">
                 Search Results
               </h3>
-              <div className="max-w-md rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 flex items-center justify-between gap-4 shadow-sm">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="max-w-md rounded-xl border border-slate-200/75 bg-slate-50/60 px-4 py-3 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 min-w-0">
                   {searchResults.profilePhoto ? (
                     <img
                       src={searchResults.profilePhoto}
                       alt={searchResults.name}
-                      className="w-11 h-11 rounded-full border border-slate-200 object-cover bg-white"
+                      className="h-10 w-10 rounded-xl border border-slate-200 object-cover bg-white shrink-0"
                     />
                   ) : (
-                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-400 to-purple-600 flex items-center justify-center font-bold text-xs text-white border border-indigo-200 shadow-inner">
+                    <div className="h-10 w-10 shrink-0 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 flex items-center justify-center font-bold text-xs">
                       {searchResults.name
                         ? searchResults.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
                         : "S"}
                     </div>
                   )}
                   <div className="min-w-0">
-                    <h4 className="font-bold text-sm text-slate-800 truncate">
+                    <h4 className="font-semibold text-sm text-slate-900 capitalize truncate">
                       {searchResults.name}
                     </h4>
                     <p className="text-xs text-slate-500 truncate mt-0.5">
@@ -296,36 +287,39 @@ export default function Friends() {
                   </div>
                 </div>
 
-                <div className="flex-shrink-0">
+                <div className="shrink-0">
                   {searchRelation?.isFriend ? (
-                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-emerald-500/20 bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-emerald-200/80 bg-emerald-50 text-emerald-700 text-xs font-semibold">
                       <UserCheck className="w-3.5 h-3.5" />
                       Friend
                     </span>
                   ) : searchRelation?.isPendingReceived ? (
                     <button
+                      type="button"
                       onClick={() => {
                         const request = requests.find((r) => r.sender?._id === searchResults._id);
                         if (request) {
                           handleAcceptRequest(request._id, searchResults);
                         }
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white font-semibold text-xs shadow-md shadow-emerald-500/10 transition-colors flex items-center gap-1"
+                      className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl bg-emerald-600 text-xs font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 transition-colors duration-150 cursor-pointer"
                     >
                       Accept Request
                     </button>
                   ) : searchRelation?.isPendingSent ? (
                     <button
+                      type="button"
                       disabled
-                      className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-100/50 text-slate-400 font-semibold text-xs cursor-not-allowed flex items-center gap-1"
+                      className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl border border-slate-200 bg-white text-slate-400 font-semibold text-xs cursor-not-allowed"
                     >
                       Request Sent
                     </button>
                   ) : (
                     <button
+                      type="button"
                       disabled={actionLoading}
                       onClick={() => handleSendRequest(searchResults._id)}
-                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white font-semibold text-xs shadow-md shadow-emerald-500/10 transition-all flex items-center gap-1.5 h-9 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl bg-emerald-600 text-xs font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 transition-colors duration-150 cursor-pointer"
                     >
                       {actionLoading ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -343,7 +337,7 @@ export default function Friends() {
           )}
 
           {!searchLoading && searchInitiated && !searchResults && (
-            <p className="text-slate-400 text-sm mt-4">No user found matching that email query.</p>
+            <p className="text-slate-500 text-xs font-medium mt-4">No user found matching that email query.</p>
           )}
         </section>
 
@@ -351,12 +345,12 @@ export default function Friends() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           {/* SECTION 2: PENDING FRIEND REQUESTS */}
-          <aside className="lg:col-span-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-slate-200/30">
-            <h2 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <Mail className="w-4.5 h-4.5 text-indigo-500" />
+          <aside className="lg:col-span-4 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+              <Mail className="w-4 h-4 text-emerald-600" />
               Pending Requests
               {requests.length > 0 && (
-                <span className="ml-1.5 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">
+                <span className="ml-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200/80">
                   {requests.length}
                 </span>
               )}
@@ -371,7 +365,7 @@ export default function Friends() {
                 description="When someone sends you a request, it will appear here."
               />
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {requests.map((req) => (
                   <PendingRequestCard
                     key={req._id}
@@ -385,12 +379,12 @@ export default function Friends() {
           </aside>
 
           {/* SECTION 3: FRIENDS LIST */}
-          <section className="lg:col-span-8 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-slate-200/30">
-            <h2 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <Users className="w-4.5 h-4.5 text-emerald-500" />
+          <section className="lg:col-span-8 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+              <Users className="w-4 h-4 text-emerald-600" />
               Friends List
               {friends.length > 0 && (
-                <span className="ml-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                <span className="ml-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200/80">
                   {friends.length}
                 </span>
               )}
@@ -405,7 +399,7 @@ export default function Friends() {
                 description="Search for users by email above to send your first friend request."
               />
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {friends.map((friend) => (
                   <FriendCard
                     key={friend._id}

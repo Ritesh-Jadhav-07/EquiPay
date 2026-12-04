@@ -2,8 +2,6 @@ import React, { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { PlusCircle, Search, Users, DollarSign, Calendar, Info, X, Check, Loader2, Image } from "lucide-react";
 import API from "../api/axios";
-import Navbar from "../components/Navbar";
-import SearchBar from "../components/SearchBar";
 import EmptyState from "../components/EmptyState";
 import LoadingSkeleton from "../components/LoadingSkeleton";
 import Toast from "../components/Toast";
@@ -223,7 +221,7 @@ export default function Groups() {
 
     return (
       <div
-        className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${gradientClasses} flex items-center justify-center font-bold text-sm text-white shadow-md shadow-slate-200/50 flex-shrink-0`}
+        className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${gradientClasses} flex items-center justify-center font-bold text-sm text-white shadow shadow-slate-250/20 flex-shrink-0`}
       >
         {initials}
       </div>
@@ -231,22 +229,18 @@ export default function Groups() {
   };
 
   return (
-    <div
-      style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}
-      className="min-h-screen bg-[#f8fafc] text-slate-800"
-    >
-      <Navbar />
-
-      <main className="mx-auto max-w-6xl px-6 py-10">
+    <div className="bg-[#f8fafc] text-slate-900">
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8">
         {/* HEADER BAR */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-2xl font-black tracking-tight text-slate-900">Groups</h1>
-            <p className="text-slate-500 text-sm mt-1">Manage, view details, and track shared balances for all your groups.</p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">Groups</h1>
+            <p className="text-slate-600 text-sm mt-1 leading-relaxed">Manage, view details, and track shared balances for all your groups.</p>
           </div>
           <button
+            type="button"
             onClick={openCreateModal}
-            className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white text-xs font-bold px-4.5 py-3 shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 active:scale-[0.98] transition-all"
+            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 transition-colors duration-150 cursor-pointer shrink-0"
           >
             <PlusCircle className="w-4 h-4" />
             Create Group
@@ -256,22 +250,23 @@ export default function Groups() {
         {/* SEARCH & FILTERS */}
         <div className="w-full max-w-md mb-6">
           <div className="relative group flex items-center">
-            <div className="absolute left-4 text-slate-400 pointer-events-none group-focus-within:text-emerald-600 transition-colors">
-              <Search className="w-5 h-5" />
+            <div className="absolute left-3.5 text-slate-400 pointer-events-none group-focus-within:text-emerald-600 transition-colors duration-150">
+              <Search className="w-4 h-4" />
             </div>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search groups by name or description..."
-              className="w-full rounded-2xl border border-slate-200 bg-white pl-12 pr-10 py-3.5 text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm shadow-slate-100/50"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-4 p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+                className="absolute right-2.5 p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors duration-150 cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
@@ -293,50 +288,50 @@ export default function Groups() {
             onAction={searchQuery ? null : openCreateModal}
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredGroups.map((group) => {
               const stats = groupStats[group._id] || { totalExpenses: 0, recentActivity: "Loading stats..." };
               return (
                 <div
                   key={group._id}
                   onClick={() => navigate(`/groups/${group._id}`)}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-slate-200/20 hover:border-slate-300 hover:shadow-2xl hover:shadow-slate-200/40 hover:-translate-y-[2px] transition-all duration-300 cursor-pointer flex flex-col justify-between group"
+                  className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-slate-300 transition-colors duration-150 cursor-pointer flex flex-col justify-between group"
                 >
                   <div className="flex items-start gap-4">
                     {renderGroupAvatar(group)}
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-bold text-base text-slate-800 group-hover:text-emerald-600 transition-colors truncate">
+                      <h3 className="font-semibold text-base text-slate-900 group-hover:text-emerald-700 transition-colors duration-150 capitalize truncate">
                         {group.name}
                       </h3>
                       {group.description && (
-                        <p className="text-slate-500 text-xs mt-1 line-clamp-1">
+                        <p className="text-slate-500 text-xs mt-1 leading-relaxed line-clamp-1">
                           {group.description}
                         </p>
                       )}
                       
-                      <div className="flex flex-wrap items-center gap-3.5 mt-3.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 font-semibold bg-slate-100/70 border border-slate-200/50 px-2 py-0.5 rounded-lg">
-                          <Users className="w-3.5 h-3.5 text-slate-400" />
+                      <div className="flex flex-wrap items-center gap-2 mt-3">
+                        <span className="inline-flex items-center gap-1 text-xs font-medium bg-slate-50 border border-slate-200/75 text-slate-600 px-2.5 py-0.5 rounded-lg">
+                          <Users className="w-3 h-3 text-slate-400" />
                           {group.members?.length || 0} members
                         </span>
                         
-                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 font-semibold bg-slate-100/70 border border-slate-200/50 px-2 py-0.5 rounded-lg">
-                          <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
-                          Total: ₹{stats.totalExpenses}
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums bg-emerald-50 border border-emerald-200/80 text-emerald-700 px-2.5 py-0.5 rounded-lg">
+                          <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
+                          Total: ₹{Number(stats.totalExpenses || 0).toLocaleString("en-IN")}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <Calendar className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                      <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span className="truncate">
-                        <span className="text-slate-400 font-normal">Recent: </span>
+                        <span className="text-slate-400">Recent: </span>
                         {stats.recentActivity}
                       </span>
                     </div>
-                    <div className="p-1 rounded-lg hover:bg-slate-50 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all">
+                    <div className="p-1 rounded-lg text-slate-400 group-hover:text-emerald-600 transition-colors duration-150">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4"><polyline points="9 18 15 12 9 6" /></svg>
                     </div>
                   </div>
@@ -349,24 +344,24 @@ export default function Groups() {
 
       {/* CREATE GROUP MODAL */}
       {createModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex justify-center items-center px-4 py-8 overflow-y-auto animate-in fade-in duration-200">
-          <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white shadow-2xl p-6 md:p-8 animate-in zoom-in-95 duration-200 my-auto">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
-              <h2 className="text-lg font-extrabold text-slate-900">Create New Group</h2>
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex justify-center items-center px-4 py-8 overflow-y-auto">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white shadow-xl p-6 md:p-7 my-auto flex flex-col max-h-[90vh]">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-4 shrink-0">
+              <h2 className="text-base font-bold text-slate-900">Create New Group</h2>
               <button
                 type="button"
                 onClick={() => setCreateModalOpen(false)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors"
+                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors duration-150 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateSubmit} className="space-y-5">
+            <form onSubmit={handleCreateSubmit} className="flex-1 overflow-y-auto pr-1 space-y-4">
               {/* GROUP NAME */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                  Group Name <span className="text-rose-500">*</span>
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5">
+                  Group Name <span className="text-rose-600">*</span>
                 </label>
                 <input
                   type="text"
@@ -374,13 +369,13 @@ export default function Groups() {
                   placeholder="e.g. Roommates 402, Roadtrip 2026"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150"
                 />
               </div>
 
               {/* DESCRIPTION */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5">
                   Description
                 </label>
                 <textarea
@@ -388,13 +383,13 @@ export default function Groups() {
                   rows={2}
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm resize-none"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150 resize-none"
                 />
               </div>
 
               {/* GROUP PHOTO */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                <label className="block text-xs font-semibold text-slate-600 mb-2">
                   Group Avatar Design
                 </label>
                 
@@ -403,9 +398,9 @@ export default function Groups() {
                   <button
                     type="button"
                     onClick={() => setPhotoType("gradient")}
-                    className={`flex-1 py-1.5 text-xs font-bold rounded-lg border transition-all ${
+                    className={`flex-1 h-9 text-xs font-semibold rounded-xl border transition-colors duration-150 cursor-pointer ${
                       photoType === "gradient"
-                        ? "bg-slate-900 border-slate-900 text-white"
+                        ? "bg-emerald-50 border-emerald-200/80 text-emerald-700"
                         : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
                     }`}
                   >
@@ -414,9 +409,9 @@ export default function Groups() {
                   <button
                     type="button"
                     onClick={() => setPhotoType("url")}
-                    className={`flex-1 py-1.5 text-xs font-bold rounded-lg border transition-all ${
+                    className={`flex-1 h-9 text-xs font-semibold rounded-xl border transition-colors duration-150 cursor-pointer ${
                       photoType === "url"
-                        ? "bg-slate-900 border-slate-900 text-white"
+                        ? "bg-emerald-50 border-emerald-200/80 text-emerald-700"
                         : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
                     }`}
                   >
@@ -433,152 +428,143 @@ export default function Groups() {
                           key={p.value}
                           type="button"
                           onClick={() => setFormData({ ...formData, groupPhoto: p.value })}
-                          className={`w-9 h-9 rounded-xl bg-gradient-to-br ${p.classes} border-2 transition-all relative flex items-center justify-center ${
-                            isSelected ? "border-slate-800 scale-105 shadow-md shadow-slate-300" : "border-transparent opacity-85 hover:opacity-100"
+                          className={`w-9 h-9 rounded-xl bg-gradient-to-br ${p.classes} border-2 transition-colors duration-150 relative flex items-center justify-center cursor-pointer ${
+                            isSelected ? "border-emerald-700" : "border-transparent opacity-85 hover:opacity-100"
                           }`}
                           title={p.name}
                         >
-                          {isSelected && <Check className="w-4 h-4 text-white drop-shadow-sm" />}
+                          {isSelected && <Check className="w-4 h-4 text-white" />}
                         </button>
                       );
                     })}
                   </div>
                 ) : (
                   <div className="flex gap-3">
-                    <div className="w-11 h-11 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center text-slate-400 flex-shrink-0 overflow-hidden">
+                    <div className="w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center text-slate-400 shrink-0 overflow-hidden">
                       {customPhotoUrl.trim() ? (
                         <img
                           src={customPhotoUrl.trim()}
                           alt="preview"
                           className="w-full h-full object-cover"
                           onError={(e) => {
-                            e.target.onerror = null;
-                            e.target.src = "";
+                            e.target.style.display = "none";
                           }}
                         />
                       ) : (
-                        <Image className="w-5 h-5" />
+                        <Image className="w-5 h-5 text-slate-400" />
                       )}
                     </div>
                     <input
                       type="url"
-                      placeholder="https://example.com/photo.jpg"
+                      placeholder="https://example.com/avatar.jpg"
                       value={customPhotoUrl}
                       onChange={(e) => setCustomPhotoUrl(e.target.value)}
-                      className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150"
                     />
                   </div>
                 )}
               </div>
 
-              {/* SELECT INITIAL MEMBERS */}
+              {/* MEMBERS LIST CHECKBOXES */}
               <div className="pt-2 border-t border-slate-100">
-                <div className="flex justify-between items-center mb-3">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Add Initial Members <span className="text-rose-500">*</span>
+                <div className="flex justify-between items-center mb-2.5">
+                  <label className="block text-xs font-semibold text-slate-600">
+                    Select Members <span className="text-rose-600">*</span>
                   </label>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                    {selectedFriendIds.length} Selected
-                  </span>
+                  {selectedFriendIds.length > 0 && (
+                    <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full">
+                      {selectedFriendIds.length} Selected
+                    </span>
+                  )}
                 </div>
 
-                {/* FRIEND SEARCH */}
+                {/* Local search inside friends selection */}
                 <div className="relative mb-3 flex items-center">
-                  <div className="absolute left-3 text-slate-400 pointer-events-none">
+                  <div className="absolute left-3.5 text-slate-400 pointer-events-none">
                     <Search className="w-4 h-4" />
                   </div>
                   <input
                     type="text"
-                    placeholder="Filter friends by name or email..."
+                    placeholder="Search friends..."
                     value={friendSearchQuery}
                     onChange={(e) => setFriendSearchQuery(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-8 py-2 text-xs text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:bg-white transition-all"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150"
                   />
-                  {friendSearchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setFriendSearchQuery("")}
-                      className="absolute right-3 p-1 rounded-md hover:bg-slate-100 text-slate-400"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  )}
                 </div>
 
-                {/* SELECTABLE FRIENDS LIST */}
-                <div className="max-h-48 overflow-y-auto border border-slate-100 rounded-2xl bg-slate-50/50 p-2 space-y-1.5 custom-scrollbar">
+                <div className="space-y-1.5 max-h-40 overflow-y-auto p-1.5 border border-slate-200/75 bg-slate-50/75 rounded-xl">
                   {friendsLoading ? (
-                    <div className="flex items-center justify-center py-6 gap-2 text-slate-400 text-xs font-semibold">
+                    <div className="text-center py-6 text-xs text-slate-500 font-medium flex items-center justify-center gap-1.5">
                       <Loader2 className="w-4 h-4 animate-spin text-emerald-600" />
                       Loading friends...
                     </div>
                   ) : filteredFriends.length === 0 ? (
-                    <div className="text-center py-6 text-slate-400 text-xs font-medium">
-                      {friendSearchQuery ? "No matching friends found." : "No friends found in your list."}
+                    <div className="text-center py-6 text-xs text-slate-500">
+                      No friends found. Check your friends page!
                     </div>
                   ) : (
-                    filteredFriends.map((friend) => {
-                      const isSelected = selectedFriendIds.includes(friend._id);
+                    filteredFriends.map((f) => {
+                      const isSelected = selectedFriendIds.includes(f._id);
                       return (
-                        <button
-                          key={friend._id}
-                          type="button"
-                          onClick={() => handleFriendToggle(friend._id)}
-                          className={`w-full p-2.5 rounded-xl border flex items-center justify-between gap-3 text-left transition-all ${
+                        <div
+                          key={f._id}
+                          onClick={() => handleFriendToggle(f._id)}
+                          className={`px-3 py-2.5 rounded-xl border flex items-center justify-between gap-3 text-left transition-colors duration-150 cursor-pointer ${
                             isSelected
-                              ? "bg-emerald-50/60 border-emerald-200 text-emerald-800 shadow-sm"
-                              : "bg-white border-slate-200/60 hover:bg-slate-50 text-slate-700"
+                              ? "bg-emerald-50 border-emerald-200/80 text-emerald-800"
+                              : "bg-white border-slate-200/75 hover:bg-slate-50 text-slate-700"
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            {friend.profilePhoto ? (
+                            {f.profilePhoto ? (
                               <img
-                                src={friend.profilePhoto}
-                                alt={friend.name}
-                                className="w-8 h-8 rounded-full object-cover border border-slate-200 bg-white"
+                                src={f.profilePhoto}
+                                alt={f.name}
+                                className="w-8 h-8 rounded-lg object-cover bg-white"
                               />
                             ) : (
-                              <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-[10px] text-slate-500">
-                                {friend.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)}
+                              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">
+                                {f.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)}
                               </div>
                             )}
                             <div className="min-w-0">
-                              <p className="text-xs font-bold truncate">{friend.name}</p>
-                              <p className="text-[10px] text-slate-400 truncate">{friend.email}</p>
+                              <p className="text-xs font-semibold capitalize truncate">{f.name}</p>
+                              <p className="text-[11px] text-slate-500 truncate">{f.email}</p>
                             </div>
                           </div>
+                          
                           <div
-                            className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all ${
+                            className={`w-4.5 h-4.5 rounded-md border flex items-center justify-center transition-colors duration-150 ${
                               isSelected
-                                ? "bg-emerald-600 border-emerald-600 text-white shadow-sm shadow-emerald-600/10"
+                                ? "bg-emerald-600 border-emerald-600 text-white"
                                 : "bg-white border-slate-300"
                             }`}
                           >
                             {isSelected && <Check className="w-3.5 h-3.5" />}
                           </div>
-                        </button>
+                        </div>
                       );
                     })
                   )}
                 </div>
               </div>
 
-              {/* ACTION BUTTONS */}
-              <div className="mt-8 flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
+              {/* ACTION FOOTER */}
+              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100 shrink-0 mt-3">
                 <button
                   type="button"
                   disabled={createLoading}
                   onClick={() => setCreateModalOpen(false)}
-                  className="px-4.5 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition-all"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-white text-sm font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-50 transition-colors duration-150 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  disabled={createLoading}
-                  className="px-4.5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 active:scale-[0.98] transition-all flex items-center gap-1.5"
+                  disabled={createLoading || selectedFriendIds.length === 0}
+                  className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 transition-colors duration-150 cursor-pointer"
                 >
-                  {createLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  {createLoading && <Loader2 className="w-4 h-4 animate-spin" />}
                   Create Group
                 </button>
               </div>

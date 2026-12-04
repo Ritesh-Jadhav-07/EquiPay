@@ -5,20 +5,20 @@ export default function LoadingSkeleton({ variant = "card", count = 3 }) {
 
   if (variant === "list") {
     return (
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {skeletons.map((_, i) => (
           <div
             key={i}
-            className="flex items-center gap-4 rounded-xl border border-slate-100 bg-slate-50/50 p-4 animate-pulse"
+            className="flex items-center gap-3.5 rounded-xl border border-slate-200/75 bg-slate-50/75 px-4 py-3 animate-pulse"
           >
-            <div className="w-10 h-10 rounded-full bg-slate-200" />
+            <div className="h-10 w-10 shrink-0 rounded-xl bg-slate-200" />
             <div className="flex-1 space-y-2">
-              <div className="h-4 bg-slate-200 rounded w-1/3" />
-              <div className="h-3 bg-slate-200 rounded w-1/2" />
+              <div className="h-3.5 bg-slate-200 rounded w-1/3" />
+              <div className="h-3 bg-slate-200/80 rounded w-1/2" />
             </div>
             <div className="flex gap-2">
-              <div className="w-8 h-8 bg-slate-200 rounded-lg" />
-              <div className="w-8 h-8 bg-slate-200 rounded-lg" />
+              <div className="w-9 h-9 bg-slate-200 rounded-xl" />
+              <div className="w-9 h-9 bg-slate-200 rounded-xl" />
             </div>
           </div>
         ))}
@@ -32,19 +32,19 @@ export default function LoadingSkeleton({ variant = "card", count = 3 }) {
       {skeletons.map((_, i) => (
         <div
           key={i}
-          className="rounded-2xl border border-slate-200/80 bg-white p-5 flex flex-col justify-between animate-pulse shadow-sm"
+          className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 flex flex-col justify-between animate-pulse shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
         >
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-full bg-slate-200" />
+            <div className="w-12 h-12 shrink-0 rounded-xl bg-slate-200" />
             <div className="flex-1 space-y-2.5">
               <div className="h-4 bg-slate-200 rounded w-2/3" />
-              <div className="h-3 bg-slate-200 rounded w-1/2" />
-              <div className="h-5 bg-slate-100 rounded-full w-1/4 mt-1" />
+              <div className="h-3 bg-slate-200/80 rounded w-1/2" />
+              <div className="h-5 bg-slate-100 rounded-lg w-1/3 mt-1" />
             </div>
           </div>
-          <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-            <div className="h-9 bg-slate-200 rounded-xl w-[45%]" />
-            <div className="h-9 bg-slate-200 rounded-xl w-[45%]" />
+          <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <div className="h-9 bg-slate-200 rounded-xl w-[46%]" />
+            <div className="h-9 bg-slate-200 rounded-xl w-[46%]" />
           </div>
         </div>
       ))}

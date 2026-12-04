@@ -8,22 +8,23 @@ export default function EmptyState({
   onAction,
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200/60 bg-slate-50/20 p-8 text-center flex flex-col items-center justify-center">
+    <div className="rounded-2xl border border-slate-200/75 bg-slate-50/75 p-8 text-center flex flex-col items-center justify-center">
       {Icon && (
-        <div className="w-14 h-14 rounded-2xl bg-slate-100/80 border border-slate-200 flex items-center justify-center mb-4 text-slate-500 shadow-inner">
-          <Icon className="w-6 h-6" />
+        <div className="h-12 w-12 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 flex items-center justify-center mb-4">
+          <Icon className="w-5 h-5" />
         </div>
       )}
-      <h3 className="text-base font-bold text-slate-800">{title}</h3>
+      <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
       {description && (
-        <p className="text-sm text-slate-500 mt-2 max-w-sm leading-relaxed">
+        <p className="text-xs text-slate-500 mt-1.5 max-w-xs leading-relaxed">
           {description}
         </p>
       )}
       {actionLabel && onAction && (
         <button
+          type="button"
           onClick={onAction}
-          className="mt-5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white text-xs font-semibold shadow-md shadow-emerald-500/10 transition-all"
+          className="mt-5 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 transition-colors duration-150 cursor-pointer"
         >
           {actionLabel}
         </button>

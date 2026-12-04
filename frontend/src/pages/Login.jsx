@@ -35,38 +35,37 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
-      {/* Decorative background elements aligned with new blue theme */}
+    <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] px-4 py-12 relative">
+      {/* Subtle ambient background */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-blue-600/5 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-blue-600/5 blur-3xl" />
+        <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-emerald-600/5 blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-emerald-600/5 blur-3xl" />
       </div>
 
-      <div className="relative z-10 w-full max-w-md">
+      <div className="relative z-10 w-full max-w-md page-transition">
         {/* Header */}
         <div className="mb-8 text-center">
-  {/* The container is wider now (w-auto px-4) to fit normal logos */}
-  <div className="mx-auto mb-4 flex h-12 w-fit items-center justify-center rounded-xl bg-blue-50/80 border border-blue-100 px-4 dark:bg-blue-950/30 dark:border-blue-900/50 shadow-sm">
-    <img
-      alt="Your Company"
-      src={logo}
-      className="h-6 w-auto object-contain rendering-crisp" 
-    />
-  </div>
-  <h1 className="text-2xl font-bold tracking-tight text-foreground">
-    Welcome back
-  </h1>
-  <p className="mt-2 text-sm text-muted-foreground">
-    Sign in to your account to continue
-  </p>
-</div>
+          <div className="mx-auto mb-4 flex h-12 w-fit items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-200/80 px-4">
+            <img
+              alt="EquiPay"
+              src={logo}
+              className="h-6 w-auto object-contain"
+            />
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 leading-tight">
+            Welcome back
+          </h1>
+          <p className="mt-2 text-sm text-slate-600">
+            Sign in to your account to continue
+          </p>
+        </div>
 
         {/* Card */}
-        <div className="rounded-2xl border border-border bg-card p-8 shadow-2xl shadow-blue-600/[0.02]">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
           {/* Message */}
           {message && (
-            <div className="mb-6 flex items-center gap-2 rounded-lg bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive">
-              <AlertCircle className="h-4 w-4 shrink-0" />
+            <div className="mb-6 flex items-center gap-2.5 rounded-xl bg-rose-50 border border-rose-200/80 px-4 py-3 text-xs font-semibold text-rose-600">
+              <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
               {message}
             </div>
           )}
@@ -74,19 +73,19 @@ export default function Login() {
           <form onSubmit={handleLogin} className="space-y-5">
             {/* Email */}
             <div className="space-y-1.5">
-              <label className="text-sm font-medium text-foreground">
-                Email address
+              <label className="text-xs font-semibold text-slate-600 block">
+                Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Mail className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
-                  placeholder="Enter your email"
-                  className="h-11 w-full rounded-lg border border-border bg-input pl-10 pr-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                  placeholder="name@example.com"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150"
                 />
               </div>
             </div>
@@ -94,26 +93,26 @@ export default function Login() {
             {/* Password */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-sm font-medium text-foreground">
+                <label className="text-xs font-semibold text-slate-600 block">
                   Password
                 </label>
                 <a
                   href="#"
-                  className="text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+                  className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 transition-colors duration-150"
                 >
                   Forgot password?
                 </a>
               </div>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Lock className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"
-                  placeholder="Enter your password"
-                  className="h-11 w-full rounded-lg border border-border bg-input pl-10 pr-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                  placeholder="••••••••"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none transition-colors duration-150"
                 />
               </div>
             </div>
@@ -122,26 +121,26 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="relative flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition-all duration-200 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/30 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 h-10 w-full px-4 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 transition-colors duration-150 cursor-pointer mt-2"
             >
               {loading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin stroke-[2.5]" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   <span>Signing in...</span>
                 </>
               ) : (
-                "Sign in"
+                "Sign In"
               )}
             </button>
           </form>
 
-          <div className="mt-6 text-center text-sm text-muted-foreground">
+          <div className="mt-6 text-center text-xs font-medium text-slate-600">
             Not a member?{" "}
             <span
               onClick={() => navigate("/register")}
-              className="cursor-pointer font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+              className="cursor-pointer font-semibold text-emerald-600 hover:text-emerald-700 transition-colors duration-150"
             >
-              Register now
+              Register Now
             </span>
           </div>
         </div>
