@@ -7,12 +7,27 @@ import cookieParser from "cookie-parser";
 dotenv.config({ path: "./.env" });
 
 // 1️⃣ CORS config
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://equipay-sigma.vercel.app",
+  process.env.CORS_ORIGIN
+].filter(Boolean);
+
 const corsOptions = {
-  origin: process.env.CORS_ORIGIN || "http://localhost:5173",
-  credentials: true, 
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  credentials: true,
 };
 
 app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
+
 
 
 
