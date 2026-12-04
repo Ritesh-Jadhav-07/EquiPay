@@ -119,9 +119,10 @@ const loginUser = asyncHandler(async (req, res) => {
     );
 
     const options = {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-    };
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+};
 
     res
       .cookie("refreshToken", refreshTokens, options)
