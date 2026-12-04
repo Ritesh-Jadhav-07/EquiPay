@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "/api",   // uses proxy
+  baseURL: import.meta.env.VITE_API_URL || "/api",   // uses proxy
   withCredentials: true,
   timeout: 5000,     // prevents long loading
 });
