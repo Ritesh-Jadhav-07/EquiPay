@@ -26,9 +26,11 @@ const generateAccessAndRefreshTokens = async (userId) => {
   }
 };
 
+
 const registerUser = asyncHandler(async (req, res) => {
   try {
     const { name, email, password } = req.body;
+
     if ([email, name, password].some((field) => !field?.trim())) {
       throw new ApiError(400, "All fields are required");
     }
@@ -42,28 +44,30 @@ const registerUser = asyncHandler(async (req, res) => {
     }
 
     const profilePhotoLocalPath = req.files?.profilePhoto?.[0]?.path;
-    if (!profilePhotoLocalPath) {
-      throw new ApiError(400, "Profile Photo is required");
-    }
 
-    // Upload to Cloudinary
-    let profilePhoto;
-    try {
-      profilePhoto = await uploadOnCloudinary(profilePhotoLocalPath);
-      if (!profilePhoto?.url) {
-        throw new ApiError(500, "Cloudinary did not return a valid URL");
+    // Upload profile photo only if provided
+    let profilePhoto = null;
+
+    if (profilePhotoLocalPath) {
+      try {
+        profilePhoto = await uploadOnCloudinary(profilePhotoLocalPath);
+
+        if (!profilePhoto?.url) {
+          throw new ApiError(500, "Cloudinary did not return a valid URL");
+        }
+
+        console.log("Profile Photo uploaded to Cloudinary:", profilePhoto.url);
+      } catch (error) {
+        console.log("Cloudinary upload error:", error);
+        throw new ApiError(500, "Failed to upload Profile Photo");
       }
-      console.log("Profile Photo uploaded to Cloudinary:", profilePhoto.url);
-    } catch (error) {
-      console.log("Cloudinary upload error:", error);
-      throw new ApiError(500, "Failed to upload Profile Photo");
     }
 
     const newUser = await User.create({
       name,
       email,
       password,
-      profilePhoto: profilePhoto.url,
+      profilePhoto: profilePhoto?.url || "",
     });
 
     const { accessTokens, refreshTokens } =
@@ -71,6 +75,7 @@ const registerUser = asyncHandler(async (req, res) => {
 
     newUser.accessTokens = accessTokens;
     newUser.refreshTokens = refreshTokens;
+
     await newUser.save({ validateBeforeSave: false });
 
     const createdUser = await User.findById(newUser._id).select(
@@ -91,6 +96,7 @@ const registerUser = asyncHandler(async (req, res) => {
     console.error("Error in registerUser:", error);
   }
 });
+
 
 const loginUser = asyncHandler(async (req, res) => {
   try {
