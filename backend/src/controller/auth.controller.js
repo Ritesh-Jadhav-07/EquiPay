@@ -28,73 +28,58 @@ const generateAccessAndRefreshTokens = async (userId) => {
 
 
 const registerUser = asyncHandler(async (req, res) => {
-  try {
-    const { name, email, password } = req.body;
+  const { name, email, password } = req.body;
 
-    if ([email, name, password].some((field) => !field?.trim())) {
-      throw new ApiError(400, "All fields are required");
-    }
-
-    const existedUser = await User.findOne({
-      $or: [{ name }, { email }],
-    });
-
-    if (existedUser) {
-      throw new ApiError(400, "User with Name or Email already exists");
-    }
-
-    const profilePhotoLocalPath = req.files?.profilePhoto?.[0]?.path;
-
-    // Upload profile photo only if provided
-    let profilePhoto = null;
-
-    if (profilePhotoLocalPath) {
-      try {
-        profilePhoto = await uploadOnCloudinary(profilePhotoLocalPath);
-
-        if (!profilePhoto?.url) {
-          throw new ApiError(500, "Cloudinary did not return a valid URL");
-        }
-
-        console.log("Profile Photo uploaded to Cloudinary:", profilePhoto.url);
-      } catch (error) {
-        console.log("Cloudinary upload error:", error);
-        throw new ApiError(500, "Failed to upload Profile Photo");
-      }
-    }
-
-    const newUser = await User.create({
-      name,
-      email,
-      password,
-      profilePhoto: profilePhoto?.url || "",
-    });
-
-    const { accessTokens, refreshTokens } =
-      await generateAccessAndRefreshTokens(newUser._id);
-
-    newUser.accessTokens = accessTokens;
-    newUser.refreshTokens = refreshTokens;
-
-    await newUser.save({ validateBeforeSave: false });
-
-    const createdUser = await User.findById(newUser._id).select(
-      "-password -passwordResetToken -passwordResetExpires",
-    );
-
-    if (!createdUser) {
-      throw new ApiError(500, "Unable to create User");
-    }
-
-    res.status(201).json(
-      new ApiResponse(201, {
-        message: "User Registered Successfully",
-        user: createdUser,
-      }),
-    );
-  } catch (error) {
-    console.error("Error in registerUser:", error);
+  // Validate required fields
+  if ([email, name, password].some((field) => !field?.trim())) {
+    throw new ApiError(400, "All fields are required");
   }
+
+  // Check existing user
+  const existedUser = await User.findOne({
+    $or: [{ name }, { email }],
+  });
+
+  if (existedUser) {
+    throw new ApiError(400, "User with Name or Email already exists");
+  }
+
+  // Optional profile photo
+  const profilePhotoLocalPath = req.files?.profilePhoto?.[0]?.path;
+
+  let profilePhoto = null;
+
+  if (profilePhotoLocalPath) {
+    profilePhoto = await uploadOnCloudinary(profilePhotoLocalPath);
+
+    if (!profilePhoto?.url) {
+      throw new ApiError(500, "Failed to upload Profile Photo");
+    }
+  }
+
+  // Create user
+  const newUser = await User.create({
+    name,
+    email,
+    password,
+    profilePhoto: profilePhoto?.url || "",
+  });
+
+  // Remove sensitive fields without another database query
+  const createdUser = newUser.toObject();
+
+  delete createdUser.password;
+  delete createdUser.passwordResetToken;
+  delete createdUser.passwordResetExpires;
+  delete createdUser.accessTokens;
+  delete createdUser.refreshTokens;
+
+  return res.status(201).json(
+    new ApiResponse(201, {
+      message: "User Registered Successfully",
+      user: createdUser,
+    }),
+  );
 });
 
 

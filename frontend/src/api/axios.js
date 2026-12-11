@@ -1,12 +1,12 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "/api",   // uses proxy
+  baseURL: import.meta.env.VITE_API_URL || "/api",
   withCredentials: true,
-  timeout: 5000,     // prevents long loading
+  timeout: 5000,
 });
 
-// 🔐 Attach JWT token automatically
+// Attach JWT token automatically
 API.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
 
@@ -17,15 +17,27 @@ API.interceptors.request.use((config) => {
   return config;
 });
 
-// ❗ Handle auth errors globally
+// Handle auth errors globally
 API.interceptors.response.use(
   (res) => res,
   (err) => {
     if (err.response && err.response.status === 401) {
-      // Token expired / invalid
       localStorage.removeItem("token");
-      window.location.href = "/login";
+
+      const publicRoutes = [
+        "/",
+        "/home",
+        "/login",
+        "/register",
+      ];
+
+      const currentPath = window.location.pathname;
+
+      if (!publicRoutes.includes(currentPath)) {
+        window.location.href = "/login";
+      }
     }
+
     return Promise.reject(err);
   }
 );
